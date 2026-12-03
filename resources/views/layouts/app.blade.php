@@ -98,7 +98,7 @@
                         <div role="status" x-data="{ show: true }" x-show="show" x-transition:leave="transition ease-in duration-300" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-init="setTimeout(() => show = false, 4000)"
                             class="mb-4 flex items-center gap-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 px-4 py-3">
                             
-                            <x-ledger-icon name="check" class="w-5 h-5 text-emerald-500 shrink-0" />
+                            <x-ledger-icon name="check-circle" class="w-5 h-5 text-emerald-500 shrink-0" />
                             <span class="text-sm font-medium">{{ session('success') }}</span>
 
                         </div>

@@ -11,7 +11,7 @@
             </div>
 
             <button @click="create()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <x-ledger-icon name="plus" class="w-5 h-5" />
                 Tambah
             </button>
         </div>
@@ -85,8 +85,8 @@
             <div class="p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-xl font-bold" x-text="modal.mode === 'create' ? 'Tambah Adjustment' : 'Edit Adjustment'"></h2>
-                    <button @click="modal.show = false" class="text-slate-400 hover:text-slate-600">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <button @click="modal.show = false" aria-label="Tutup dialog" class="text-slate-400 hover:text-slate-600">
+                        <x-ledger-icon name="close" class="w-6 h-6" />
                     </button>
                 </div>
 
@@ -144,7 +144,7 @@
                     <div class="flex justify-end gap-3 mt-6 pt-4 border-t border-slate-200">
                         <button type="button" @click="modal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                         <button type="submit" :disabled="modal.loading" class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
-                            <template x-if="modal.loading"><svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg></template>
+                            <template x-if="modal.loading"><x-spinner class="h-5 w-5" /></template>
                             <span x-text="modal.mode === 'create' ? 'Simpan' : 'Perbarui'"></span>
                         </button>
                     </div>
@@ -165,14 +165,14 @@
                  x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 scale-100 translate-y-0" x-transition:leave-end="opacity-0 scale-95 translate-y-4 sm:translate-y-0">
             <div class="p-6 text-center">
                 <div class="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
-                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <x-ledger-icon name="warning" class="w-8 h-8 text-red-600" />
                 </div>
                 <h3 class="text-lg font-semibold mb-2">Hapus Adjustment</h3>
                 <p class="text-slate-600 mb-6">Yakin ingin menghapus adjustment ini?</p>
                 <div class="flex justify-center gap-3">
                     <button @click="deleteModal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                     <button @click="destroy()" :disabled="deleteModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
-                        <template x-if="deleteModal.loading"><svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg></template>
+                        <template x-if="deleteModal.loading"><x-spinner class="h-5 w-5" /></template>
                         <span>Hapus</span>
                     </button>
                 </div>

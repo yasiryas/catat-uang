@@ -18,7 +18,7 @@
             </div>
 
             <button @click="create()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <x-ledger-icon name="plus" class="w-5 h-5" />
                 Tambah
             </button>
         </div>
@@ -50,7 +50,7 @@
                                 <td class="p-4 md:py-2.5 text-center">
                                     <template x-if="transaction.receipt_image_url">
                                         <a :href="transaction.receipt_image_url" target="_blank" class="inline-flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800 font-medium">
-                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                            <x-ledger-icon name="image" class="w-4 h-4" />
                                             Lihat
                                         </a>
                                     </template>
@@ -101,8 +101,8 @@
             <div class="p-6">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-xl font-bold" x-text="modal.mode === 'create' ? 'Tambah ' + title : 'Edit ' + title"></h2>
-                    <button @click="modal.show = false" class="text-slate-400 hover:text-slate-600">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    <button @click="modal.show = false" aria-label="Tutup dialog" class="text-slate-400 hover:text-slate-600">
+                        <x-ledger-icon name="close" class="w-6 h-6" />
                     </button>
                 </div>
 
@@ -173,7 +173,7 @@
                             <template x-if="modal.form.receipt_preview">
                                 <div class="mt-2 relative inline-block">
                                     <img :src="modal.form.receipt_preview" class="h-24 w-24 object-cover rounded-lg border border-slate-200">
-                                    <button type="button" @click="removeReceipt()" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600">
+                                    <button type="button" @click="removeReceipt()" aria-label="Hapus struk" class="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center text-xs hover:bg-red-600">
                                         &times;
                                     </button>
                                 </div>
@@ -181,7 +181,7 @@
                             <template x-if="modal.form.existing_receipt_url && !modal.form.receipt_preview">
                                 <div class="mt-2">
                                     <a :href="modal.form.existing_receipt_url" target="_blank" class="text-sm text-blue-600 hover:text-blue-800 font-medium inline-flex items-center gap-1">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                                        <x-ledger-icon name="image" class="w-4 h-4" />
                                         Lihat struk saat ini
                                     </a>
                                     <button type="button" @click="removeExistingReceipt()" class="ml-2 text-xs text-red-600 hover:text-red-800 font-medium">Hapus</button>
@@ -199,7 +199,7 @@
                         </button>
                         <button type="submit" :disabled="modal.loading" :class="submitButtonClass + ' px-3 py-2 text-white rounded-lg hover:opacity-90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2'">
                             <template x-if="modal.loading">
-                                <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+                                <x-spinner class="h-5 w-5" />
                                 Menyimpan...
                             </template>
                             <template x-if="!modal.loading">
@@ -227,7 +227,7 @@
                  x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 scale-100 translate-y-0" x-transition:leave-end="opacity-0 scale-95 translate-y-4 sm:translate-y-0">
             <div class="p-6 text-center">
                 <div class="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
-                    <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    <x-ledger-icon name="warning" class="w-8 h-8 text-red-600" />
                 </div>
                 <h3 class="text-lg font-semibold mb-2">Hapus</h3>
                 <p class="text-slate-600 mb-6">Yakin ingin menghapus <strong x-text="deleteModal.transaction?.category?.name"></strong> sebesar <strong x-text="formatCurrency(deleteModal.transaction?.amount)"></strong>? Tindakan ini tidak dapat dibatalkan.</p>
@@ -237,7 +237,7 @@
                     </button>
                     <button @click="deleteTransaction()" :disabled="deleteModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                         <template x-if="deleteModal.loading">
-                            <svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg>
+                            <x-spinner class="h-5 w-5" />
                         </template>
                         <span>Hapus</span>
                     </button>

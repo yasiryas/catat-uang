@@ -44,17 +44,13 @@ Route::middleware('auth')->group(function () {
     Route::prefix('transactions')->name('transactions.')->group(function () {
         // Income
         Route::get('income', [TransactionController::class, 'income'])->name('income.index');
-        Route::get('income/create', [TransactionController::class, 'createIncome'])->name('income.create');
         Route::post('income', [TransactionController::class, 'storeIncome'])->name('income.store');
-        Route::get('income/{transaction}/edit', [TransactionController::class, 'editIncome'])->name('income.edit');
         Route::put('income/{transaction}', [TransactionController::class, 'updateIncome'])->name('income.update');
         Route::delete('income/{transaction}', [TransactionController::class, 'destroyIncome'])->name('income.destroy');
 
         // Expense
         Route::get('expense', [TransactionController::class, 'expense'])->name('expense.index');
-        Route::get('expense/create', [TransactionController::class, 'createExpense'])->name('expense.create');
         Route::post('expense', [TransactionController::class, 'storeExpense'])->name('expense.store');
-        Route::get('expense/{transaction}/edit', [TransactionController::class, 'editExpense'])->name('expense.edit');
         Route::put('expense/{transaction}', [TransactionController::class, 'updateExpense'])->name('expense.update');
         Route::delete('expense/{transaction}', [TransactionController::class, 'destroyExpense'])->name('expense.destroy');
 

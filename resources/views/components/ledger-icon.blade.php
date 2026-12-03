@@ -1,8 +1,19 @@
-@props(['name' => 'dashboard', 'class' => ''])
+@props(['name' => 'dashboard', 'size' => null, 'label' => null])
 
-<svg aria-hidden="true" class="{{ $class }}" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" shape-rendering="geometricPrecision"
-    xmlns="http://www.w3.org/2000/svg">
+@php
+    $sizes = [
+        'xs' => 'w-3 h-3',
+        'sm' => 'w-4 h-4',
+        'md' => 'w-5 h-5',
+        'lg' => 'w-6 h-6',
+        'xl' => 'w-8 h-8',
+    ];
+    $sizeClass = $size ? ($sizes[$size] ?? '') : '';
+@endphp
+
+<svg {{ $attributes->merge(['class' => $sizeClass]) }} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"
+    @if ($label) role="img" aria-label="{{ $label }}" @else aria-hidden="true" @endif>
     @switch($name)
         @case('dashboard')
             <rect width="7" height="9" x="3" y="3" rx="2" />
@@ -49,10 +60,16 @@
             <path d="M14 2v4M8 10v4M16 18v4" />
             @break
         @case('family')
-            <path d="M18 21a8 8 0 0 0-16 0" />
-            <circle cx="10" cy="8" r="5" />
-            <path d="M22 20c0-3.37-1.9-6.11-4.5-7.5" />
-            <path d="M20 12a4 4 0 0 0 0-8" />
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            @break
+        @case('users')
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             @break
         @case('user')
             <circle cx="12" cy="8" r="5" />
@@ -64,13 +81,16 @@
             <path d="M21 12H9" />
             @break
         @case('check')
+            <path d="M20 6 9 17l-5-5" />
+            @break
+        @case('check-circle')
             <circle cx="12" cy="12" r="10" />
             <path d="m9 12 2 2 4-4" />
             @break
         @case('warning')
-            <circle cx="12" cy="12" r="10" />
-            <path d="M12 8v4" />
-            <path d="M12 16h.01" />
+            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+            <path d="M12 9v4" />
+            <path d="M12 17h.01" />
             @break
         @case('menu')
             <path d="M4 6h16M4 12h16M4 18h16" />
@@ -80,6 +100,7 @@
             <path d="m18 17-5-5 5-5" />
             @break
         @case('chevron')
+        @case('chevron-down')
             <path d="m6 9 6 6 6-6" />
             @break
         @case('close')
@@ -120,6 +141,75 @@
         @case('ewallet')
             <rect width="14" height="20" x="5" y="2" rx="3" />
             <path d="M12 18h.01" />
+            @break
+        @case('sliders')
+            <path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3" />
+            <path d="M14 2v4M8 10v4M16 18v4" />
+            @break
+        @case('book-open')
+            <path d="M12 7v14" />
+            <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+            @break
+        @case('arrow-left')
+            <path d="m12 19-7-7 7-7" />
+            <path d="M19 12H5" />
+            @break
+        @case('wifi-off')
+            <path d="M12 20h.01" />
+            <path d="M8.5 16.429a5 5 0 0 1 7 0" />
+            <path d="M5 12.859a10 10 0 0 1 5.17-2.69" />
+            <path d="M19 12.859a10 10 0 0 0-2.007-1.523" />
+            <path d="M2 8.82a15 15 0 0 1 4.177-2.643" />
+            <path d="M22 8.82a15 15 0 0 0-11.288-3.764" />
+            <path d="m2 2 20 20" />
+            @break
+        @case('eye')
+            <path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" />
+            <circle cx="12" cy="12" r="3" />
+            @break
+        @case('eye-off')
+            <path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" />
+            <path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" />
+            <path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" />
+            <path d="m2 2 20 20" />
+            @break
+        @case('image')
+            <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+            <circle cx="9" cy="9" r="2" />
+            <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+            @break
+        @case('sparkles')
+            <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
+            <path d="M20 3v4" />
+            <path d="M22 5h-4" />
+            <path d="M4 17v2" />
+            <path d="M5 18H3" />
+            @break
+        @case('zap')
+            <path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" />
+            @break
+        @case('clipboard-list')
+            <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+            <path d="M12 11h4" />
+            <path d="M12 16h4" />
+            <path d="M8 11h.01" />
+            <path d="M8 16h.01" />
+            @break
+        @case('search')
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+            @break
+        @case('calendar')
+            <path d="M8 2v4" />
+            <path d="M16 2v4" />
+            <rect width="18" height="18" x="3" y="4" rx="3" />
+            <path d="M3 10h18" />
+            @break
+        @case('upload')
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m17 8-5-5-5 5" />
+            <path d="M12 3v12" />
             @break
         @default
             <rect width="7" height="9" x="3" y="3" rx="2" />

@@ -101,7 +101,7 @@
                             {{ rupiah($goal['actual']) }}
                             / {{ rupiah($goal['target']) }}
                             @if ($goal['achieved'])
-                                <span class="text-emerald-600 font-medium">â€” {{ $isCap ? 'sesuai batas' : 'tercapai' }}</span>
+                                <span class="text-emerald-600 font-medium">— {{ $isCap ? 'sesuai batas' : 'tercapai' }}</span>
                             @endif
                         </p>
                     </div>
@@ -113,7 +113,7 @@
     <div class="grid grid-cols-1 xl:grid-cols-3 gap-3 mt-4">
         {{-- Grafik --}}
         <div class="xl:col-span-2 bg-white rounded-xl shadow-sm p-4">
-            <h2 class="font-semibold mb-3">Grafik Keuangan {{ $year }}</h3>
+            <h2 class="font-semibold mb-3">Grafik Keuangan {{ $year }}</h2>
             <div class="h-64 relative">
                 <canvas id="chartKeuangan" role="img" aria-label="Grafik pemasukan dan pengeluaran tahun {{ $year }}">Grafik keuangan tahun {{ $year }} tidak dapat ditampilkan pada browser ini.</canvas>
             </div>
@@ -121,7 +121,7 @@
 
         {{-- Ringkasan --}}
         <div class="bg-white rounded-xl shadow-sm p-4">
-            <h2 class="font-semibold mb-3">Ringkasan</h3>
+            <h2 class="font-semibold mb-3">Ringkasan</h2>
             <div class="space-y-3 text-sm">
                 <div class="flex justify-between">
                     <span class="text-slate-500">Periode Aktif</span>
@@ -169,7 +169,7 @@
     {{-- Income vs Expense Breakdown --}}
     <div class="grid grid-cols-1 xl:grid-cols-2 gap-3 mt-4">
         <div class="bg-white rounded-xl shadow-sm p-4">
-            <h2 class="font-semibold mb-3">Pemasukan per Kategori</h3>
+            <h2 class="font-semibold mb-3">Pemasukan per Kategori</h2>
             @if ($incomeByCategory->isNotEmpty())
                 <div class="space-y-3">
                     @php $totalIncomeAmount = $incomeByCategory->sum('total'); @endphp
@@ -192,7 +192,7 @@
         </div>
 
         <div class="bg-white rounded-xl shadow-sm p-4">
-            <h2 class="font-semibold mb-3">Pengeluaran per Kategori</h3>
+            <h2 class="font-semibold mb-3">Pengeluaran per Kategori</h2>
             @if ($expenseByCategory->isNotEmpty())
                 <div class="space-y-3">
                     @php $totalExpenseAmount = $expenseByCategory->sum('total'); @endphp

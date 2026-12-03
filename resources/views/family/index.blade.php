@@ -27,7 +27,7 @@
             {{-- Belum punya keluarga --}}
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 max-w-2xl">
                 <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                    <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <x-ledger-icon name="users" class="w-8 h-8 text-blue-600" />
                 </div>
                 <h2 class="text-lg font-bold mb-1">Buat Keluarga</h2>
                 <p class="text-slate-500 text-sm mb-6">Kepala keluarga membuat buku keuangan bersama, lalu mengundang pasangan/anak (akun yang sudah terdaftar) untuk mengelola keuangan dalam satu buku yang sama.</p>
@@ -142,14 +142,14 @@
                      x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 scale-100 translate-y-0" x-transition:leave-end="opacity-0 scale-95 translate-y-4 sm:translate-y-0">
                     <div class="p-6 text-center">
                         <div class="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
-                            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <x-ledger-icon name="warning" class="w-8 h-8 text-red-600" />
                         </div>
                         <h3 class="text-lg font-semibold mb-2">Keluarkan Anggota</h3>
                         <p class="text-slate-600 mb-6">Yakin ingin mengeluarkan <strong x-text="removeModal.member?.name"></strong> dari keluarga?</p>
                         <div class="flex justify-center gap-3">
                             <button @click="removeModal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                             <button @click="removeMember()" :disabled="removeModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 flex items-center gap-2">
-                                <template x-if="removeModal.loading"><svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg></template>
+                                <template x-if="removeModal.loading"><x-spinner class="h-5 w-5" /></template>
                                 <span>Keluarkan</span>
                             </button>
                         </div>
@@ -169,14 +169,14 @@
                      x-transition:leave="ease-in duration-200" x-transition:leave-start="opacity-100 scale-100 translate-y-0" x-transition:leave-end="opacity-0 scale-95 translate-y-4 sm:translate-y-0">
                     <div class="p-6 text-center">
                         <div class="w-16 h-16 mx-auto mb-4 bg-red-100 rounded-full flex items-center justify-center">
-                            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            <x-ledger-icon name="warning" class="w-8 h-8 text-red-600" />
                         </div>
                         <h3 class="text-lg font-semibold mb-2" x-text="dangerModal.title"></h3>
                         <p class="text-slate-600 mb-6" x-text="dangerModal.message"></p>
                         <div class="flex justify-center gap-3">
                             <button @click="dangerModal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                             <button @click="runDanger()" :disabled="dangerModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 flex items-center gap-2">
-                                <template x-if="dangerModal.loading"><svg class="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4" fill="none"/><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/></svg></template>
+                                <template x-if="dangerModal.loading"><x-spinner class="h-5 w-5" /></template>
                                 <span x-text="dangerModal.actionLabel"></span>
                             </button>
                         </div>

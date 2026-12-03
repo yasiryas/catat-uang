@@ -51,21 +51,9 @@ class TransactionController extends Controller
         return $this->typeIndex($request, 'income', 'Pemasukan');
     }
 
-    public function createIncome()
-    {
-        return redirect()->route('transactions.income.index');
-    }
-
     public function storeIncome(StoreTransactionRequest $request)
     {
         return $this->storeTyped($request, 'income', 'Pemasukan');
-    }
-
-    public function editIncome(Transaction $transaction)
-    {
-        abort_unless($transaction->type === 'income', 404);
-
-        return redirect()->route('transactions.income.index');
     }
 
     public function updateIncome(UpdateTransactionRequest $request, Transaction $transaction)
@@ -84,21 +72,9 @@ class TransactionController extends Controller
         return $this->typeIndex($request, 'expense', 'Pengeluaran');
     }
 
-    public function createExpense()
-    {
-        return redirect()->route('transactions.expense.index');
-    }
-
     public function storeExpense(StoreTransactionRequest $request)
     {
         return $this->storeTyped($request, 'expense', 'Pengeluaran');
-    }
-
-    public function editExpense(Transaction $transaction)
-    {
-        abort_unless($transaction->type === 'expense', 404);
-
-        return redirect()->route('transactions.expense.index');
     }
 
     public function updateExpense(UpdateTransactionRequest $request, Transaction $transaction)

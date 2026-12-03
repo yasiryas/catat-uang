@@ -10,7 +10,7 @@
 <body class="bg-gray-100 font-sans antialiased text-gray-900 min-h-screen flex items-center justify-center px-4">
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 max-w-md w-full p-6 text-center">
         <div class="mx-auto flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 mb-4">
-            <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0-2.829-2.829m2.829 2.829L15.536 17M3 3l18 18m-9-12a3 3 0 013 3m-3-3v8"/></svg>
+            <x-ledger-icon name="wifi-off" class="w-8 h-8 text-blue-600" />
         </div>
         <h1 class="text-xl font-bold">Anda sedang luring</h1>
         <p class="text-slate-500 mt-2 text-sm leading-relaxed">

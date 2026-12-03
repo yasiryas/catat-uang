@@ -18,7 +18,7 @@
             </a>
             <a href="{{ url('/') }}"
                 class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-blue-700 transition">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                <x-ledger-icon name="arrow-left" class="w-4 h-4" />
                 Kembali ke Beranda
             </a>
         </div>
@@ -33,7 +33,7 @@
             </div>
             <h1 class="text-3xl md:text-4xl font-bold leading-tight">Cara Pemakaian KeuanganApp</h1>
             <p class="mt-3 text-blue-100 leading-relaxed max-w-2xl">
-                Mulai dari membuat akun hingga berbagi buku keuangan dengan keluarga â€” semua langkah dijelaskan di sini, lengkap dengan tips agar pencatatan keuangan Anda tetap rapi.
+                Mulai dari membuat akun hingga berbagi buku keuangan dengan keluarga — semua langkah dijelaskan di sini, lengkap dengan tips agar pencatatan keuangan Anda tetap rapi.
             </p>
         </div>
     </section>
@@ -122,11 +122,11 @@
                     [
                         'id' => 'transaksi',
                         'title' => 'Transaksi: Pemasukan & Pengeluaran',
-                        'desc' => 'Inti aplikasi â€” catat setiap uang masuk dan keluar. Pengeluaran otomatis mengurangi saldo, pemasukan menambah saldo.',
+                        'desc' => 'Inti aplikasi — catat setiap uang masuk dan keluar. Pengeluaran otomatis mengurangi saldo, pemasukan menambah saldo.',
                         'steps' => [
                             ['Pilih Menu', 'Di sidebar pilih "Pemasukan" atau "Pengeluaran", lalu klik Tambah.'],
                             ['Isi Detail', 'Tanggal, periode, kategori, dompet, jumlah, dan catatan opsional.'],
-                            ['Upload Struk', 'Lampirkan foto struk/bukti (jpg, png, gif, webp, maks 2MB) â€” tersimpan aman dan bisa dilihat kapan saja.'],
+                            ['Upload Struk', 'Lampirkan foto struk/bukti (jpg, png, gif, webp, maks 2MB) — tersimpan aman dan bisa dilihat kapan saja.'],
                             ['Edit & Hapus', 'Gunakan tombol Edit atau Hapus pada baris transaksi bila perlu koreksi.'],
                         ],
                     ],
@@ -186,7 +186,7 @@
                     [
                         'id' => 'keluarga',
                         'title' => 'Keluarga (Kelola Bersama)',
-                        'desc' => 'Satukan pengelolaan keuangan untuk 2 akun atau lebih dalam satu buku bersama â€” misalnya Anda dan pasangan.',
+                        'desc' => 'Satukan pengelolaan keuangan untuk 2 akun atau lebih dalam satu buku bersama — misalnya Anda dan pasangan.',
                         'steps' => [
                             ['Buat Keluarga', 'Buka menu "Keluarga", klik "Buat Keluarga", beri nama keluarga. Anda otomatis menjadi Kepala Keluarga.'],
                             ['Undang Anggota', 'Masukkan email akun yang sudah terdaftar (mis. pasangan) untuk bergabung.'],
@@ -235,7 +235,7 @@
                         <ul class="space-y-3">
                             @foreach ($section['tips'] as $tip)
                                 <li class="flex gap-3">
-                                    <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                    <x-ledger-icon name="check" class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" />
                                     <p class="text-sm text-slate-600 leading-relaxed">{{ $tip }}</p>
                                 </li>
                             @endforeach

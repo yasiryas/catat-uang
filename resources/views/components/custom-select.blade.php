@@ -107,9 +107,7 @@ $uid = $id ?? 'cs-' . md5($xModel ?? $name ?? $placeholder . rand());
             :aria-expanded="open"
             :aria-label="selectedLabel || '{{ $label ?? $placeholder }}'">
         <span class="truncate" x-text="selectedLabel || '{{ $placeholder }}'" :class="{ 'text-slate-400': !selectedLabel }"></span>
-        <svg aria-hidden="true" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 9l6 6 6-6"/>
-        </svg>
+        <x-ledger-icon name="chevron" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" x-bind:class="{ 'rotate-180': open }" />
     </button>
 
     <div x-show="open" x-cloak
@@ -147,9 +145,7 @@ $uid = $id ?? 'cs-' . md5($xModel ?? $name ?? $placeholder . rand());
                          :aria-selected="item['{{ $valueKey }}'] == selectedValue"
                          tabindex="0">
                         <span x-text="item['{{ $labelKey }}']"></span>
-                        <svg x-show="item['{{ $valueKey }}'] == selectedValue" aria-hidden="true" class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                        </svg>
+                        <x-ledger-icon x-show="item['{{ $valueKey }}'] == selectedValue" name="check" class="w-4 h-4 text-blue-600 shrink-0" />
                     </div>
                 </template>
             @else
@@ -164,9 +160,7 @@ $uid = $id ?? 'cs-' . md5($xModel ?? $name ?? $placeholder . rand());
                          :aria-selected="'{{ $iv }}' == selectedValue"
                          tabindex="0">
                         <span>{{ $il }}</span>
-                        <svg x-show="'{{ $iv }}' == selectedValue" aria-hidden="true" class="w-4 h-4 text-blue-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                        </svg>
+                        <x-ledger-icon x-show="'{{ $iv }}' == selectedValue" name="check" class="w-4 h-4 text-blue-600 shrink-0" />
                     </div>
                 @empty
                     <div class="px-3 py-2 text-sm text-slate-400 text-center">Tidak ada data</div>
