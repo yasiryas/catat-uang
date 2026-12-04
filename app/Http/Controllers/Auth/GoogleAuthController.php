@@ -16,13 +16,21 @@ use Throwable;
 
 class GoogleAuthController extends Controller
 {
-    public function redirect(): SymfonyRedirectResponse
+    public function redirect(): SymfonyRedirectResponse|RedirectResponse
     {
+        if (! $this->isConfigured()) {
+            return $this->loginFailed(__('auth.google_not_configured'));
+        }
+
         return Socialite::driver('google')->redirect();
     }
 
     public function callback(): RedirectResponse
     {
+        if (! $this->isConfigured()) {
+            return $this->loginFailed(__('auth.google_not_configured'));
+        }
+
         try {
             $googleUser = Socialite::driver('google')->user();
         } catch (Throwable) {
@@ -55,6 +63,13 @@ class GoogleAuthController extends Controller
         event(new Registered($user));
 
         return $user;
+    }
+
+    private function isConfigured(): bool
+    {
+        return filled(config('services.google.client_id'))
+            && filled(config('services.google.client_secret'))
+            && filled(config('services.google.redirect'));
     }
 
     private function loginFailed(string $message): RedirectResponse

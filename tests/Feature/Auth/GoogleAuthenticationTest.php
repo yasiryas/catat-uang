@@ -16,6 +16,17 @@ class GoogleAuthenticationTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        config([
+            'services.google.client_id' => 'test-client-id',
+            'services.google.client_secret' => 'test-client-secret',
+            'services.google.redirect' => 'http://localhost/google/callback',
+        ]);
+    }
+
     public function test_login_page_offers_google_sign_in(): void
     {
         $response = $this->get(route('login'));
@@ -32,6 +43,16 @@ class GoogleAuthenticationTest extends TestCase
         $response = $this->get(route('google.redirect'));
 
         $response->assertRedirect('https://accounts.google.com/o/oauth2/auth');
+    }
+
+    public function test_google_redirect_fails_gracefully_when_not_configured(): void
+    {
+        config(['services.google.client_secret' => null]);
+
+        $response = $this->get(route('google.redirect'));
+
+        $response->assertRedirect(route('login'));
+        $response->assertSessionHasErrors(['email' => __('auth.google_not_configured')]);
     }
 
     public function test_google_callback_creates_account_and_logs_in(): void
