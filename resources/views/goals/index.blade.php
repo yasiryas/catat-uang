@@ -26,7 +26,7 @@
             </div>
 
             <button @click="create()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
-                <x-ledger-icon name="plus" class="w-5 h-5" />
+                <x-ledger-icon name="plus" class="w-4 h-4" />
                 Tambah Target
             </button>
         </div>
@@ -35,8 +35,8 @@
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-start gap-3">
-                    <div class="bg-violet-100 p-3 rounded-xl shrink-0">
-                        <x-ledger-icon name="sparkles" class="w-6 h-6 text-violet-600" />
+                    <div class="bg-slate-100 p-3 rounded-xl shrink-0">
+                        <x-ledger-icon name="sparkles" class="w-6 h-6 text-slate-600" />
                     </div>
                     <div>
                         <h2 class="font-semibold text-slate-800">Rekomendasi AI</h2>
@@ -46,10 +46,10 @@
                 <button @click="askAi()" :disabled="ai.loading"
                     class="px-3 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 justify-center shrink-0">
                     <template x-if="ai.loading">
-                        <x-spinner class="h-5 w-5" />
+                        <x-spinner class="h-4 w-4" />
                     </template>
                     <template x-if="!ai.loading">
-                        <x-ledger-icon name="zap" class="w-5 h-5" />
+                        <x-ledger-icon name="zap" class="w-4 h-4" />
                     </template>
                     <span x-text="ai.loading ? 'Menganalisis...' : 'Minta Rekomendasi'"></span>
                 </button>
@@ -204,7 +204,7 @@
                     <div class="flex items-center justify-between mb-6">
                         <h2 class="text-xl font-bold" x-text="modal.mode === 'create' ? 'Tambah Target' : 'Edit Target'"></h2>
                         <button @click="modal.show = false" aria-label="Tutup dialog" class="text-slate-400 hover:text-slate-600">
-                            <x-ledger-icon name="close" class="w-6 h-6" />
+                            <x-ledger-icon name="close" class="w-5 h-5" />
                         </button>
                     </div>
 
@@ -302,7 +302,7 @@
                             <button type="button" @click="modal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                             <button type="submit" :disabled="modal.loading" class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                                 <template x-if="modal.loading">
-                                    <x-spinner class="h-5 w-5" />
+                                    <x-spinner class="h-4 w-4" />
                                 </template>
                                 <span x-text="modal.mode === 'create' ? 'Simpan' : 'Perbarui'"></span>
                             </button>
@@ -332,7 +332,7 @@
                         <button @click="deleteModal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                         <button @click="destroy()" :disabled="deleteModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                             <template x-if="deleteModal.loading">
-                                <x-spinner class="h-5 w-5" />
+                                <x-spinner class="h-4 w-4" />
                             </template>
                             <span>Hapus</span>
                         </button>

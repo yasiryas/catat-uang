@@ -9,8 +9,8 @@
 </head>
 <body class="bg-gray-100 font-sans antialiased text-gray-900 min-h-screen flex items-center justify-center px-4">
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 max-w-md w-full p-6 text-center">
-        <div class="mx-auto flex items-center justify-center w-16 h-16 rounded-full bg-blue-100 mb-4">
-            <x-ledger-icon name="wifi-off" class="w-8 h-8 text-blue-600" />
+        <div class="mx-auto flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 mb-4">
+            <x-ledger-icon name="wifi-off" class="w-8 h-8 text-slate-600" />
         </div>
         <h1 class="text-xl font-bold">Anda sedang luring</h1>
         <p class="text-slate-500 mt-2 text-sm leading-relaxed">

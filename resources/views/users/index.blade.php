@@ -11,7 +11,7 @@
             </div>
 
             <button @click="create()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
-                <x-ledger-icon name="plus" class="w-5 h-5" />
+                <x-ledger-icon name="plus" class="w-4 h-4" />
                 Tambah
             </button>
         </div>
@@ -79,7 +79,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-xl font-bold" x-text="modal.mode === 'create' ? 'Tambah Pengguna' : 'Edit Pengguna'"></h2>
                     <button @click="modal.show = false" aria-label="Tutup dialog" class="text-slate-400 hover:text-slate-600">
-                        <x-ledger-icon name="close" class="w-6 h-6" />
+                        <x-ledger-icon name="close" class="w-5 h-5" />
                     </button>
                 </div>
 
@@ -128,7 +128,7 @@
                         <button type="button" @click="modal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                         <button type="submit" :disabled="modal.loading" class="px-3 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                             <template x-if="modal.loading">
-                                <x-spinner class="h-5 w-5" />
+                                <x-spinner class="h-4 w-4" />
                             </template>
                             <span x-text="modal.mode === 'create' ? 'Simpan' : 'Perbarui'"></span>
                         </button>
@@ -159,7 +159,7 @@
                     <button @click="deleteModal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                     <button @click="destroy()" :disabled="deleteModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                         <template x-if="deleteModal.loading">
-                            <x-spinner class="h-5 w-5" />
+                            <x-spinner class="h-4 w-4" />
                         </template>
                         <span>Hapus</span>
                     </button>

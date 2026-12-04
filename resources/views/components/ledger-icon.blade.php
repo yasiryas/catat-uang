@@ -44,10 +44,10 @@
             <circle cx="12" cy="12" r="2" />
             @break
         @case('mutation')
-            <path d="M8 3 4 7l4 4" />
-            <path d="M4 7h16" />
-            <path d="m16 21 4-4-4-4" />
-            <path d="M20 17H4" />
+            <path d="m16 3 4 4-4 4" />
+            <path d="M20 7H4" />
+            <path d="m8 21-4-4 4-4" />
+            <path d="M4 17h16" />
             @break
         @case('period')
             <path d="M8 2v4" />
@@ -119,9 +119,9 @@
             @break
         @case('chart')
             <path d="M3 3v16a2 2 0 0 0 2 2h16" />
-            <path d="M18 16V8" />
-            <path d="M12 16v-5" />
-            <path d="M6 16V4" />
+            <path d="M18 17V9" />
+            <path d="M13 17V5" />
+            <path d="M8 17v-3" />
             @break
         @case('receipt')
             <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z" />
@@ -129,17 +129,20 @@
             <path d="M12 17V7" />
             @break
         @case('bank')
-            <path d="M3 21h18" />
-            <path d="M5 21V10M19 21V10M9 21V10M15 21V10" />
-            <path d="m12 2 9 7H3z" />
+            <path d="M10 18v-7" />
+            <path d="M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z" />
+            <path d="M14 18v-7" />
+            <path d="M18 18v-7" />
+            <path d="M3 22h18" />
+            <path d="M6 18v-7" />
             @break
         @case('cash')
-            <rect width="20" height="12" x="2" y="6" rx="3" />
+            <rect width="20" height="12" x="2" y="6" rx="2" />
             <circle cx="12" cy="12" r="2" />
             <path d="M6 12h.01M18 12h.01" />
             @break
         @case('ewallet')
-            <rect width="14" height="20" x="5" y="2" rx="3" />
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
             <path d="M12 18h.01" />
             @break
         @case('sliders')

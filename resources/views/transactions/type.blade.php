@@ -18,7 +18,7 @@
             </div>
 
             <button @click="create()" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
-                <x-ledger-icon name="plus" class="w-5 h-5" />
+                <x-ledger-icon name="plus" class="w-4 h-4" />
                 Tambah
             </button>
         </div>
@@ -102,7 +102,7 @@
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="text-xl font-bold" x-text="modal.mode === 'create' ? 'Tambah ' + title : 'Edit ' + title"></h2>
                     <button @click="modal.show = false" aria-label="Tutup dialog" class="text-slate-400 hover:text-slate-600">
-                        <x-ledger-icon name="close" class="w-6 h-6" />
+                        <x-ledger-icon name="close" class="w-5 h-5" />
                     </button>
                 </div>
 
@@ -199,7 +199,7 @@
                         </button>
                         <button type="submit" :disabled="modal.loading" :class="submitButtonClass + ' px-3 py-2 text-white rounded-lg hover:opacity-90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2'">
                             <template x-if="modal.loading">
-                                <x-spinner class="h-5 w-5" />
+                                <x-spinner class="h-4 w-4" />
                                 Menyimpan...
                             </template>
                             <template x-if="!modal.loading">
@@ -237,7 +237,7 @@
                     </button>
                     <button @click="deleteTransaction()" :disabled="deleteModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
                         <template x-if="deleteModal.loading">
-                            <x-spinner class="h-5 w-5" />
+                            <x-spinner class="h-4 w-4" />
                         </template>
                         <span>Hapus</span>
                     </button>

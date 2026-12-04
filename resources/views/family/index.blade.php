@@ -26,8 +26,8 @@
         @if (! $family)
             {{-- Belum punya keluarga --}}
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-8 max-w-2xl">
-                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4">
-                    <x-ledger-icon name="users" class="w-8 h-8 text-blue-600" />
+                <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4">
+                    <x-ledger-icon name="users" class="w-8 h-8 text-slate-500" />
                 </div>
                 <h2 class="text-lg font-bold mb-1">Buat Keluarga</h2>
                 <p class="text-slate-500 text-sm mb-6">Kepala keluarga membuat buku keuangan bersama, lalu mengundang pasangan/anak (akun yang sudah terdaftar) untuk mengelola keuangan dalam satu buku yang sama.</p>
@@ -149,7 +149,7 @@
                         <div class="flex justify-center gap-3">
                             <button @click="removeModal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                             <button @click="removeMember()" :disabled="removeModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 flex items-center gap-2">
-                                <template x-if="removeModal.loading"><x-spinner class="h-5 w-5" /></template>
+                                <template x-if="removeModal.loading"><x-spinner class="h-4 w-4" /></template>
                                 <span>Keluarkan</span>
                             </button>
                         </div>
@@ -176,7 +176,7 @@
                         <div class="flex justify-center gap-3">
                             <button @click="dangerModal.show = false" class="px-3 py-2 border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors">Batal</button>
                             <button @click="runDanger()" :disabled="dangerModal.loading" class="px-3 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:opacity-50 flex items-center gap-2">
-                                <template x-if="dangerModal.loading"><x-spinner class="h-5 w-5" /></template>
+                                <template x-if="dangerModal.loading"><x-spinner class="h-4 w-4" /></template>
                                 <span x-text="dangerModal.actionLabel"></span>
                             </button>
                         </div>

@@ -21,50 +21,50 @@
 
     {{-- Stat Cards --}}
     <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-        <div class="bg-white rounded-xl shadow-sm border border-green-100 p-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-slate-600 text-sm">Total Pemasukan</p>
                     <h2 class="text-xl font-bold text-green-600 mt-1">{{ rupiah($totalIncome) }}</h2>
                 </div>
-                <div class="bg-green-100 p-2.5 rounded-lg">
-                    <x-ledger-icon name="income" class="w-6 h-6 text-green-600" />
+                <div class="bg-slate-100 p-2.5 rounded-lg">
+                    <x-ledger-icon name="income" class="w-6 h-6 text-slate-600" />
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm border border-red-100 p-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-slate-600 text-sm">Total Pengeluaran</p>
                     <h2 class="text-xl font-bold text-red-600 mt-1">{{ rupiah($totalExpense) }}</h2>
                 </div>
-                <div class="bg-red-100 p-2.5 rounded-lg">
-                    <x-ledger-icon name="expense" class="w-6 h-6 text-red-600" />
+                <div class="bg-slate-100 p-2.5 rounded-lg">
+                    <x-ledger-icon name="expense" class="w-6 h-6 text-slate-600" />
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm border border-blue-100 p-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-slate-600 text-sm">Saldo Bersih</p>
                     <h2 class="text-xl font-bold text-blue-600 mt-1">{{ rupiah($netBalance) }}</h2>
                 </div>
-                <div class="bg-blue-100 p-2.5 rounded-lg">
-                    <x-ledger-icon name="chart" class="w-6 h-6 text-blue-600" />
+                <div class="bg-slate-100 p-2.5 rounded-lg">
+                    <x-ledger-icon name="chart" class="w-6 h-6 text-slate-600" />
                 </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-xl shadow-sm border border-amber-100 p-4">
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4">
             <div class="flex items-center justify-between">
                 <div>
                     <p class="text-slate-600 text-sm">Total Transaksi</p>
                     <h2 class="text-xl font-bold text-amber-600 mt-1">{{ $totalTransactions }}</h2>
                 </div>
-                <div class="bg-amber-100 p-2.5 rounded-lg">
-                    <x-ledger-icon name="receipt" class="w-6 h-6 text-amber-600" />
+                <div class="bg-slate-100 p-2.5 rounded-lg">
+                    <x-ledger-icon name="receipt" class="w-6 h-6 text-slate-600" />
                 </div>
             </div>
         </div>
@@ -149,11 +149,11 @@
                     <div class="flex justify-between">
                         <span class="flex items-center gap-2">
                             @if ($account->type === 'bank')
-                                <x-ledger-icon name="bank" class="w-4 h-4 text-blue-500" />
+                                <x-ledger-icon name="bank" class="w-4 h-4 text-slate-500" />
                             @elseif ($account->type === 'cash')
-                                <x-ledger-icon name="cash" class="w-4 h-4 text-emerald-500" />
+                                <x-ledger-icon name="cash" class="w-4 h-4 text-slate-500" />
                             @else
-                                <x-ledger-icon name="ewallet" class="w-4 h-4 text-purple-500" />
+                                <x-ledger-icon name="ewallet" class="w-4 h-4 text-slate-500" />
                             @endif
                             {{ $account->name }}
                         </span>
