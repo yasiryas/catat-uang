@@ -34,7 +34,7 @@
                 <label for="password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
                 <input id="password" type="password" name="password" required autocomplete="new-password"
                     class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="••••••••" />
+                    placeholder="Masukkan password" />
                 @error('password')
                     <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
                 @enderror
@@ -44,7 +44,7 @@
                 <label for="password_confirmation" class="block text-sm font-medium text-gray-700 mb-1">Konfirmasi Password</label>
                 <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password"
                     class="w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
-                    placeholder="••••••••" />
+                    placeholder="Ulangi password" />
             </div>
         </div>
 
@@ -58,4 +58,6 @@
             </button>
         </div>
     </form>
+
+    <x-auth.google-oauth label="Daftar dengan Google" />
 @endsection

@@ -34,6 +34,15 @@ class GoogleAuthenticationTest extends TestCase
         $response->assertOk()->assertSee(route('google.redirect'), false);
     }
 
+    public function test_register_page_offers_google_sign_up(): void
+    {
+        $response = $this->get(route('register'));
+
+        $response->assertOk()
+            ->assertSee(route('google.redirect'), false)
+            ->assertSee('Daftar dengan Google');
+    }
+
     public function test_google_redirect_route_sends_user_to_google(): void
     {
         $driver = Mockery::mock(Provider::class);
