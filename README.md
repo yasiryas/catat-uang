@@ -1,6 +1,6 @@
 # KeuanganApp
 
-Aplikasi pencatatan keuangan pribadi & keluarga berbasis web. Kelola pemasukan, pengeluaran, mutasi antar akun, target capaian, dan pantau saldo dalam periode tertentu — lengkap dengan dashboard interaktif, fitur berbagi satu rumah tangga, hingga rekomendasi AI.
+Aplikasi pencatatan keuangan pribadi & keluarga berbasis web. Kelola pemasukan, pengeluaran, mutasi antar akun, target capaian, dan pantau saldo dalam periode tertentu — lengkap dengan dashboard interaktif, fitur berbagi satu rumah tangga, hingga rekomendasi keuangan lokal.
 
 > Dibangun dengan Laravel + Tailwind CSS + Alpine.js + Chart.js.
 
@@ -12,7 +12,7 @@ Aplikasi pencatatan keuangan pribadi & keluarga berbasis web. Kelola pemasukan, 
 - **Mutasi Akun** — Transfer saldo antar akun/dompet.
 - **Penyesuaian Saldo** — Koreksi mutasi, selisih hitung, dan bonus.
 - **Target (Goals)** — Tentukan target hemat/berhemat dan pantau capaian & progress per kategori.
-- **Rekomendasi AI** — Saran menghemat & menambah pemasukan berdasarkan data Anda (OpenRouter, gratis).
+- **Rekomendasi Keuangan** - Saran hemat & tambah pemasukan dari aturan lokal, tanpa mengirim data ke pihak ketiga.
 - **Fitur Keluarga** — Buat/satukan keluarga, kelola anggota, dan berbagi data keuangan.
 - **Periode Keuangan** — Rekap tahunan/bulanan dengan laporan.
 - **Manajemen Pengguna (Admin)** — Kelola akun pengguna & peran.
@@ -28,7 +28,7 @@ Aplikasi pencatatan keuangan pribadi & keluarga berbasis web. Kelola pemasukan, 
 | Frontend | Tailwind CSS, Alpine.js, Chart.js, Sweetalert2 |
 | Build | Vite, Laravel Vite Plugin |
 | Database | MySQL |
-| AI | OpenRouter API (optional) |
+| Rekomendasi | Berbasis aturan (lokal, tanpa API eksternal) |
 | Lainnya | maatwebsite/excel, blade-heroicons, Ziggy |
 
 ## 🚀 Instalasi
@@ -87,15 +87,9 @@ php artisan serve
 composer dev
 ```
 
-### Konfigurasi AI (Opsional)
+### Rekomendasi Keuangan (Lokal)
 
-Fitur rekomendasi AI menggunakan [OpenRouter](https://openrouter.ai) dengan model gratis. Tambahkan di `.env`:
-
-```env
-AI_ENABLED=true
-OPENROUTER_API_KEY=your-api-key
-OPENROUTER_MODEL=google/gemma-4-26b-a4b-it:free
-```
+Fitur rekomendasi dihitung langsung di server dari data transaksi periode berjalan. Tidak memerlukan API key, model eksternal, atau koneksi internet.
 
 ## 💾 Struktur Database
 

@@ -9,8 +9,8 @@ use App\Models\Account;
 use App\Models\Category;
 use App\Models\Goal;
 use App\Models\Period;
-use App\Services\AiService;
 use App\Services\GoalService;
+use App\Services\RecommendationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
@@ -22,7 +22,7 @@ class GoalController extends Controller
 
     public function __construct(
         private readonly GoalService $goalService,
-        private readonly AiService $aiService,
+        private readonly RecommendationService $recommendationService,
     ) {}
 
     public function index(Request $request)
@@ -113,16 +113,10 @@ class GoalController extends Controller
         return redirect()->route('goals.index')->with('success', 'Target berhasil dihapus.');
     }
 
-    public function ai(Request $request)
+    public function recommend()
     {
-        if (! $this->aiService->enabled()) {
-            return response()->json([
-                'message' => 'Fitur AI belum diaktifkan. Tambahkan AI_ENABLED=true dan OPENROUTER_API_KEY di file .env.',
-            ], 422);
-        }
-
         try {
-            $result = $this->aiService->recommend(auth()->user());
+            $result = $this->recommendationService->recommend(auth()->user());
             $result['content'] = Str::markdown($result['content'], [
                 'html_input' => 'escape',
                 'allow_unsafe_links' => false,
@@ -130,10 +124,10 @@ class GoalController extends Controller
 
             return response()->json($result);
         } catch (Throwable $e) {
-            Log::error('AI rekomendasi gagal: '.$e->getMessage(), ['exception' => $e]);
+            Log::error('Rekomendasi keuangan gagal: '.$e->getMessage(), ['exception' => $e]);
 
             return response()->json([
-                'message' => 'Gagal mendapatkan rekomendasi AI. Coba lagi beberapa saat.',
+                'message' => 'Gagal membuat rekomendasi. Coba lagi beberapa saat.',
             ], 500);
         }
     }

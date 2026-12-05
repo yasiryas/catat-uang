@@ -60,7 +60,7 @@ Route::middleware('auth')->group(function () {
     Route::resource('mutations', MutationController::class)->only(['index', 'store', 'update', 'destroy']);
     Route::resource('adjustments', AdjustmentLogController::class)->only(['index', 'store', 'update', 'destroy']);
 
-    Route::post('goals/ai', [GoalController::class, 'ai'])->name('goals.ai');
+    Route::post('goals/recommendation', [GoalController::class, 'recommend'])->name('goals.recommend');
     Route::resource('goals', GoalController::class)->only(['index', 'store', 'update', 'destroy']);
 
     Route::resource('users', UserController::class)->only(['index', 'store', 'update', 'destroy']);

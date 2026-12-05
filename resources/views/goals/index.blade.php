@@ -31,7 +31,7 @@
             </button>
         </div>
 
-        {{-- AI Rekomendasi --}}
+        {{-- Rekomendasi Keuangan --}}
         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 mb-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-start gap-3">
@@ -39,40 +39,40 @@
                         <x-ledger-icon name="sparkles" class="w-6 h-6 text-slate-600" />
                     </div>
                     <div>
-                        <h2 class="font-semibold text-slate-800">Rekomendasi AI</h2>
-                        <p class="text-sm text-slate-500 mt-0.5">Analisis otomatis pengeluaran, pemasukan, dan target Anda — saran hemat & cara menaikkan pendapatan.</p>
+                        <h2 class="font-semibold text-slate-800">Rekomendasi Keuangan</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">Analisis otomatis pengeluaran, pemasukan, dan target Anda. Dihitung di server, tanpa mengirim data keluar.</p>
                     </div>
                 </div>
-                <button @click="askAi()" :disabled="ai.loading"
-                    class="px-3 py-2 bg-violet-600 hover:bg-violet-700 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 justify-center shrink-0">
-                    <template x-if="ai.loading">
+                <button @click="analyzeFinances()" :disabled="recommendation.loading"
+                    class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 justify-center shrink-0">
+                    <template x-if="recommendation.loading">
                         <x-spinner class="h-4 w-4" />
                     </template>
-                    <template x-if="!ai.loading">
+                    <template x-if="!recommendation.loading">
                         <x-ledger-icon name="zap" class="w-4 h-4" />
                     </template>
-                    <span x-text="ai.loading ? 'Menganalisis...' : 'Minta Rekomendasi'"></span>
+                    <span x-text="recommendation.loading ? 'Menganalisis...' : 'Analisis Sekarang'"></span>
                 </button>
             </div>
 
-            <div x-show="ai.loading" class="mt-4 space-y-2">
+            <div x-show="recommendation.loading" class="mt-4 space-y-2">
                 <div class="h-4 bg-slate-100 rounded animate-pulse w-3/4"></div>
                 <div class="h-4 bg-slate-100 rounded animate-pulse w-full"></div>
                 <div class="h-4 bg-slate-100 rounded animate-pulse w-5/6"></div>
             </div>
 
-            <div x-show="ai.error" x-cloak class="mt-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg p-3" x-text="ai.error"></div>
+            <div x-show="recommendation.error" x-cloak class="mt-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg p-3" x-text="recommendation.error"></div>
 
-            <div x-show="ai.result && !ai.loading" x-cloak class="mt-4">
+            <div x-show="recommendation.result && !recommendation.loading" x-cloak class="mt-4">
                 <div class="flex items-center justify-between mb-3">
                     <span class="text-xs font-medium text-slate-400 uppercase tracking-wide">Hasil analisis</span>
-                    <button @click="ai.result = null" class="text-xs text-slate-400 hover:text-slate-600 font-medium">Tutup</button>
+                    <button @click="recommendation.result = null" class="text-xs text-slate-400 hover:text-slate-600 font-medium">Tutup</button>
                 </div>
-                <div class="prose prose-sm max-w-none prose-headings:text-slate-800 prose-li:my-0.5 text-slate-700 leading-relaxed" x-html="ai.result"></div>
+                <div class="prose prose-sm max-w-none prose-headings:text-slate-800 prose-li:my-0.5 text-slate-700 leading-relaxed" x-html="recommendation.result"></div>
             </div>
 
-            <div x-show="!ai.loading && !ai.result && !ai.error" x-cloak class="mt-4 text-sm text-slate-400 border-t border-slate-100 pt-4">
-                <span class="font-medium text-slate-500">Tips:</span> sediakan data transaksi beberapa periode agar analisis lebih akurat.
+            <div x-show="!recommendation.loading && !recommendation.result && !recommendation.error" x-cloak class="mt-4 text-sm text-slate-400 border-t border-slate-100 pt-4">
+                <span class="font-medium text-slate-500">Tips:</span> analisis memakai transaksi periode berjalan; catat transaksi rutin agar hasil makin akurat.
             </div>
         </div>
 

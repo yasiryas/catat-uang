@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -54,7 +54,7 @@
                         ['#mutasi', '6. Mutasi & Penyesuaian', 'Pindah & koreksi saldo'],
                         ['#dashboard', '7. Dashboard', 'Pantau & analisis'],
                         ['#target', '8. Target & Capaian', 'Tetapkan tujuan keuangan'],
-                        ['#ai', '9. Rekomendasi AI', 'Saran hemat otomatis'],
+                        ['#ai', '9. Rekomendasi Keuangan', 'Saran hemat otomatis'],
                         ['#laporan', '10. Laporan Excel', 'Unduh laporan periode'],
                         ['#keluarga', '11. Keluarga', 'Kelola bersama 2+ akun'],
                         ['#tips', '12. Tips', 'Praktik terbaik'],
@@ -165,11 +165,11 @@
                     ],
                     [
                         'id' => 'ai',
-                        'title' => 'Rekomendasi AI',
-                        'desc' => 'Asisten AI menganalisis seluruh data Anda dan memberi saran konkret untuk menghemat dan menaikkan pendapatan.',
+                        'title' => 'Rekomendasi Keuangan',
+                        'desc' => 'Analisis otomatis data keuangan Anda, dihitung langsung di server tanpa mengirim data keluar, dengan saran konkret untuk menghemat dan menaikkan pendapatan.',
                         'steps' => [
-                            ['Buka Menu Target & Capaian', 'Klik tombol "Minta Rekomendasi" pada panel Rekomendasi AI.'],
-                            ['AI Menganalisis', 'AI membaca pemasukan, pengeluaran per kategori, saldo dompet, dan capaian target Anda.'],
+                            ['Buka Menu Target & Capaian', 'Klik tombol "Analisis Sekarang" pada panel Rekomendasi Keuangan.'],
+                            ['Sistem Menganalisis', 'Sistem membaca pemasukan, pengeluaran per kategori, saldo dompet, dan capaian target Anda.'],
                             ['Terima Saran', 'Dapatkan rekomendasi penghematan (dengan estimasi nominal), ide meningkatkan pendapatan, dan evaluasi target.'],
                         ],
                     ],
@@ -203,7 +203,7 @@
                             'Gunakan kategori yang konsisten agar laporan per kategori akurat.',
                             'Upload struk untuk pengeluaran penting sebagai bukti.',
                             'Pantau target tabungan setiap pekan, bukan hanya akhir bulan.',
-                            'Manfaatkan Rekomendasi AI sebulan sekali untuk mengevaluasi penghematan.',
+                            'Manfaatkan Rekomendasi Keuangan sebulan sekali untuk mengevaluasi penghematan.',
                             'Jika berkeluarga, buat satu buku keluarga agar tidak ada pengeluaran ganda.',
                             'Beri nama periode dan dompet dengan jelas agar mudah dikenali.',
                         ],

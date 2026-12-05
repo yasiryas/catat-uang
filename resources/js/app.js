@@ -972,7 +972,7 @@ window.goalPage = function () {
         categories: JSON.parse(document.querySelector('[data-categories]')?.getAttribute('data-categories') || '[]'),
         accounts: JSON.parse(document.querySelector('[data-accounts]')?.getAttribute('data-accounts') || '[]'),
 
-        ai: { loading: false, result: null, error: null },
+        recommendation: { loading: false, result: null, error: null },
 
         modal: {
             show: false,
@@ -1088,20 +1088,20 @@ window.goalPage = function () {
             finally { this.deleteModal.loading = false; }
         },
 
-        async askAi() {
-            this.ai.error = null;
-            this.ai.result = null;
-            this.ai.loading = true;
+        async analyzeFinances() {
+            this.recommendation.error = null;
+            this.recommendation.result = null;
+            this.recommendation.loading = true;
             try {
-                const response = await fetch(route('goals.ai'), {
+                const response = await fetch(route('goals.recommend'), {
                     method: 'POST', credentials: 'same-origin',
                     headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content, 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
                 });
                 const data = await response.json();
-                if (!response.ok) { this.ai.error = data.message || 'Gagal mendapatkan rekomendasi AI.'; return; }
-                this.ai.result = data.content;
-            } catch (error) { this.ai.error = 'Terjadi kesalahan jaringan. Coba lagi.'; }
-            finally { this.ai.loading = false; }
+                if (!response.ok) { this.recommendation.error = data.message || 'Gagal membuat rekomendasi.'; return; }
+                this.recommendation.result = data.content;
+            } catch (error) { this.recommendation.error = 'Terjadi kesalahan jaringan. Coba lagi.'; }
+            finally { this.recommendation.loading = false; }
         }
     }
 };
