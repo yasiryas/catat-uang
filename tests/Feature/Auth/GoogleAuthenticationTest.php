@@ -2,6 +2,8 @@
 
 namespace Tests\Feature\Auth;
 
+use App\Models\Family;
+use App\Models\FamilyInvitation;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Socialite\Contracts\Provider;
@@ -109,6 +111,45 @@ class GoogleAuthenticationTest extends TestCase
         $this->assertNull($user->fresh()->google_id);
     }
 
+    public function test_google_signup_with_matching_invitation_joins_family(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, 'baru@gmail.com');
+        $this->mockGoogleUser($this->googleUser('google-9', 'baru@gmail.com'));
+
+        $this->withSession(['family_invitation' => [
+            'id' => $invitation->id,
+            'token' => 'plain-token',
+            'email' => 'baru@gmail.com',
+        ]])
+            ->get(route('google.callback'))
+            ->assertRedirect(route('family.index'));
+
+        $user = User::where('email', 'baru@gmail.com')->firstOrFail();
+        $this->assertSame($family->id, $user->family_id);
+        $this->assertSame('accepted', $invitation->fresh()->decision);
+        $this->assertNull(session('family_invitation'));
+    }
+
+    public function test_google_signup_with_different_email_does_not_join(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, 'baru@gmail.com');
+        $this->mockGoogleUser($this->googleUser('google-10', 'lain@gmail.com'));
+
+        $this->withSession(['family_invitation' => [
+            'id' => $invitation->id,
+            'token' => 'plain-token',
+            'email' => 'baru@gmail.com',
+        ]])
+            ->get(route('google.callback'))
+            ->assertRedirect(route('dashboard'))
+            ->assertSessionHas('error');
+
+        $this->assertNull(User::where('email', 'lain@gmail.com')->firstOrFail()->family_id);
+        $this->assertNull($invitation->fresh()->decision);
+    }
+
     public function test_google_callback_redirects_with_error_when_provider_fails(): void
     {
         $driver = Mockery::mock(Provider::class);
@@ -120,6 +161,32 @@ class GoogleAuthenticationTest extends TestCase
         $response->assertRedirect(route('login'));
         $response->assertSessionHasErrors(['email' => __('auth.google_failed')]);
         $this->assertGuest();
+    }
+
+    private function familyWithAdmin(): array
+    {
+        $admin = User::factory()->create();
+        $family = Family::create([
+            'name' => 'Keluarga Test',
+            'created_by' => $admin->id,
+        ]);
+        $admin->update([
+            'family_id' => $family->id,
+            'family_role' => 'admin',
+        ]);
+
+        return [$family, $admin];
+    }
+
+    private function invitationFor(Family $family, User $admin, string $email): FamilyInvitation
+    {
+        return FamilyInvitation::create([
+            'family_id' => $family->id,
+            'email' => $email,
+            'token_hash' => hash('sha256', 'plain-token'),
+            'invited_by' => $admin->id,
+            'expires_at' => now()->addDay(),
+        ]);
     }
 
     private function mockGoogleUser(GoogleUser $googleUser): void

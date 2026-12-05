@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\FamilyInvitation;
 use App\Models\User;
+use App\Services\FamilyService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Contracts\User as GoogleUser;
 use Laravel\Socialite\Facades\Socialite;
@@ -16,6 +19,8 @@ use Throwable;
 
 class GoogleAuthController extends Controller
 {
+    public function __construct(private readonly FamilyService $familyService) {}
+
     public function redirect(): SymfonyRedirectResponse|RedirectResponse
     {
         if (! $this->isConfigured()) {
@@ -25,7 +30,7 @@ class GoogleAuthController extends Controller
         return Socialite::driver('google')->redirect();
     }
 
-    public function callback(): RedirectResponse
+    public function callback(Request $request): RedirectResponse
     {
         if (! $this->isConfigured()) {
             return $this->loginFailed(__('auth.google_not_configured'));
@@ -47,7 +52,29 @@ class GoogleAuthController extends Controller
 
         Auth::login($user);
 
-        return redirect()->intended(route('dashboard', absolute: false));
+        return $this->joinInvitedFamily($request, $user)
+            ?? redirect()->intended(route('dashboard', absolute: false));
+    }
+
+    private function joinInvitedFamily(Request $request, User $user): ?RedirectResponse
+    {
+        $context = $request->session()->pull('family_invitation');
+
+        if (! $context) {
+            return null;
+        }
+
+        $invitation = FamilyInvitation::find($context['id']);
+
+        if (! $invitation || strcasecmp($user->email, $invitation->email) !== 0) {
+            return redirect()->route('dashboard')->with('error', 'Email Google tidak cocok dengan undangan.');
+        }
+
+        $result = $this->familyService->acceptInvitation($user, $invitation, $context['token']);
+
+        return $result['ok']
+            ? redirect()->route('family.index')->with('success', $result['message'])
+            : redirect()->route('dashboard')->with('error', $result['message']);
     }
 
     private function createUser(GoogleUser $googleUser): User
