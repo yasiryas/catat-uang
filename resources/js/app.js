@@ -1110,9 +1110,122 @@ window.familyPage = function () {
     return {
         removeModal: { show: false, loading: false, member: null },
         dangerModal: { show: false, loading: false, mode: null, title: '', message: '', actionLabel: '' },
+        invite: { query: '', results: [], open: false, selected: null, sending: false },
+        searchTimer: null,
 
         csrf() {
             return document.querySelector('meta[name="csrf-token"]').content;
+        },
+
+        searchInviteCandidates(value) {
+            clearTimeout(this.searchTimer);
+            const query = value.trim();
+
+            if (query.length < 2) {
+                this.invite.results = [];
+                this.invite.open = false;
+                return;
+            }
+
+            this.searchTimer = setTimeout(() => this.searchMembers(query), 250);
+        },
+
+        async searchMembers(query) {
+            try {
+                const response = await fetch(route('family.members.search', { q: query }), {
+                    credentials: 'same-origin',
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (!response.ok) return;
+
+                const data = await response.json();
+                if (this.invite.query.trim() !== query) return;
+
+                this.invite.results = data.results ?? [];
+                this.invite.open = true;
+            } catch (error) {
+                this.invite.results = [];
+            }
+        },
+
+        emailCandidate() {
+            const email = this.invite.query.trim().toLowerCase();
+            const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+            const found = this.invite.results.some(candidate => candidate.email.toLowerCase() === email);
+
+            return valid && !found ? email : null;
+        },
+
+        selectCandidate(candidate) {
+            if (candidate.status === 'other_family') return;
+
+            this.invite.selected = candidate;
+            this.invite.query = '';
+            this.invite.results = [];
+            this.invite.open = false;
+        },
+
+        selectEmail() {
+            const email = this.emailCandidate();
+            if (!email) return;
+
+            this.selectCandidate({ id: null, name: email, email, status: 'email' });
+        },
+
+        clearSelection() {
+            this.invite.selected = null;
+            this.invite.query = '';
+            this.invite.results = [];
+            this.invite.open = false;
+        },
+
+        async sendInvite() {
+            if (!this.invite.selected || this.invite.sending) return;
+
+            this.invite.sending = true;
+            try {
+                const response = await fetch(route('family.invite'), {
+                    method: 'POST', credentials: 'same-origin',
+                    headers: { 'X-CSRF-TOKEN': this.csrf(), 'Accept': 'application/json', 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    body: JSON.stringify({ email: this.invite.selected.email })
+                });
+                const data = await response.json();
+                if (!response.ok) { this.$toast.error(data.message || 'Gagal mengirim undangan'); return; }
+
+                this.$toast.success(data.message);
+                location.reload();
+            } catch (error) {
+                this.$toast.error('Terjadi kesalahan');
+            } finally {
+                this.invite.sending = false;
+            }
+        },
+
+        async cancelInvitation(invitationId) {
+            const confirmation = await Swal.fire({
+                title: 'Batalkan undangan?',
+                text: 'Tautan undangan tidak dapat dipakai lagi setelah dibatalkan.',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Batalkan',
+                cancelButtonText: 'Tutup',
+                confirmButtonColor: '#dc2626',
+            });
+            if (!confirmation.isConfirmed) return;
+
+            try {
+                const response = await fetch(route('family.invitations.destroy', invitationId), {
+                    method: 'DELETE', credentials: 'same-origin',
+                    headers: { 'X-CSRF-TOKEN': this.csrf(), 'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                const data = await response.json();
+                if (!response.ok) { this.$toast.error(data.message || 'Gagal membatalkan undangan'); return; }
+
+                this.$toast.success(data.message);
+                location.reload();
+            } catch (error) {
+                this.$toast.error('Terjadi kesalahan');
+            }
         },
 
         confirmRemove(member) {

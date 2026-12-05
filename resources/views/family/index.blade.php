@@ -90,16 +90,77 @@
                     @if ($user->isFamilyAdmin())
                         <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
                             <h3 class="font-semibold mb-1">Undang Anggota</h3>
-                            <p class="text-sm text-slate-500 mb-4">Masukkan email akun yang <strong>sudah terdaftar</strong> di aplikasi ini. Anggota yang bergabung akan ikut melihat & mengelola buku keuangan yang sama.</p>
-                            <form method="POST" action="{{ route('family.invite') }}" class="flex flex-col sm:flex-row gap-3 max-w-lg" x-data="{ email: '' }">
-                                @csrf
-                                <label for="invite-email" class="sr-only">Email anggota yang diundang</label>
-                                <input id="invite-email" type="email" name="email" x-model="email" class="select-input flex-1" placeholder="email@contoh.com" required>
-                                <button type="submit" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium shrink-0">Undang</button>
-                            </form>
+                            <p class="text-sm text-slate-500 mb-4">Cari nama atau email anggota yang sudah terdaftar. Jika email belum punya akun, kirim undangan lewat email; mereka akan otomatis bergabung setelah mendaftar.</p>
+
+                            <div class="flex flex-col sm:flex-row gap-3 max-w-lg">
+                                <div class="relative flex-1">
+                                    <template x-if="!invite.selected">
+                                        <div>
+                                            <label for="invite-search" class="sr-only">Cari nama atau email anggota</label>
+                                            <input id="invite-search" type="text" x-model="invite.query" @input="searchInviteCandidates($event.target.value)" @focus="if (invite.results.length) invite.open = true" @keydown.escape="invite.open = false" autocomplete="off" class="select-input w-full" placeholder="Cari nama atau email...">
+                                            <div x-show="invite.open" x-cloak @click.outside="invite.open = false" class="absolute z-20 mt-2 w-full bg-white border border-slate-200 rounded-lg shadow-lg overflow-hidden">
+                                                <template x-for="candidate in invite.results" :key="candidate.id">
+                                                    <button type="button" @click="selectCandidate(candidate)" :disabled="candidate.status === 'other_family'" class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-slate-50 disabled:opacity-60 disabled:cursor-not-allowed">
+                                                        <span class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-sm font-semibold text-slate-600 shrink-0" x-text="candidate.name.charAt(0).toUpperCase()"></span>
+                                                        <span class="min-w-0 flex-1">
+                                                            <span class="block text-sm font-medium text-slate-800 truncate" x-text="candidate.name"></span>
+                                                            <span class="block text-xs text-slate-500 truncate" x-text="candidate.email"></span>
+                                                        </span>
+                                                        <template x-if="candidate.status === 'other_family'">
+                                                            <span class="text-xs text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full shrink-0">Sudah di keluarga lain</span>
+                                                        </template>
+                                                    </button>
+                                                </template>
+                                                <template x-if="invite.results.length === 0 && emailCandidate()">
+                                                    <button type="button" @click="selectEmail()" class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-slate-50 border-t border-slate-100">
+                                                        <span class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+                                                            <x-ledger-icon name="user" class="w-4 h-4 text-blue-600" />
+                                                        </span>
+                                                        <span class="text-sm text-slate-700">Undang <strong x-text="invite.query.trim()"></strong> via email</span>
+                                                    </button>
+                                                </template>
+                                                <template x-if="invite.results.length === 0 && !emailCandidate()">
+                                                    <p class="px-3 py-2 text-sm text-slate-500">Ketik minimal 2 karakter atau email lengkap.</p>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+
+                                    <template x-if="invite.selected">
+                                        <div class="flex items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                                            <span class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-sm font-semibold text-slate-600 shrink-0" x-text="invite.selected.name.charAt(0).toUpperCase()"></span>
+                                            <span class="min-w-0 flex-1">
+                                                <span class="block text-sm font-medium text-slate-800 truncate" x-text="invite.selected.name"></span>
+                                                <span class="block text-xs text-slate-500 truncate" x-text="invite.selected.email"></span>
+                                            </span>
+                                            <button type="button" @click="clearSelection()" class="text-slate-400 hover:text-slate-600 shrink-0" aria-label="Hapus pilihan">
+                                                <x-ledger-icon name="close" class="w-4 h-4" />
+                                            </button>
+                                        </div>
+                                    </template>
+                                </div>
+                                <button type="button" @click="sendInvite()" :disabled="!invite.selected || invite.sending" class="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors font-medium shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">Kirim Undangan</button>
+                            </div>
                             @error('email')
                                 <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
                             @enderror
+
+                            @if ($pendingInvitations->isNotEmpty())
+                                <div class="mt-6 border-t border-slate-100 pt-4 max-w-lg">
+                                    <h4 class="text-sm font-semibold text-slate-700 mb-3">Undangan Menunggu</h4>
+                                    <ul class="divide-y divide-slate-100">
+                                        @foreach ($pendingInvitations as $pending)
+                                            <li class="py-2 flex items-center gap-3">
+                                                <div class="min-w-0 flex-1">
+                                                    <p class="text-sm font-medium text-slate-800 truncate">{{ $pending->email }}</p>
+                                                    <p class="text-xs text-slate-500">Berlaku hingga {{ $pending->expires_at->translatedFormat('d M Y H:i') }}</p>
+                                                </div>
+                                                <button type="button" @click="cancelInvitation(@js($pending->id))" class="text-red-600 hover:text-red-800 font-medium text-sm shrink-0">Batalkan</button>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </div>
+                            @endif
                         </div>
                     @endif
                 </div>

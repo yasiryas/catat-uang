@@ -76,6 +76,7 @@ Route::middleware('auth')->group(function () {
     Route::post('family/leave', [FamilyController::class, 'leave'])->name('family.leave');
     Route::delete('family', [FamilyController::class, 'destroy'])->name('family.destroy');
     Route::delete('family/members/{user}', [FamilyController::class, 'remove'])->name('family.members.remove');
+    Route::delete('family/invitations/{invitation}', [FamilyController::class, 'destroyInvitation'])->name('family.invitations.destroy');
 });
 
 Route::get('family/invitations/{invitation}', [FamilyController::class, 'showInvitation'])

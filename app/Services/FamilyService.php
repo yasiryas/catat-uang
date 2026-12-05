@@ -108,6 +108,21 @@ class FamilyService
         ];
     }
 
+    public function cancelInvitation(User $admin, FamilyInvitation $invitation): array
+    {
+        if (! $admin->isFamilyAdmin() || $invitation->family_id !== $admin->family_id) {
+            return ['ok' => false, 'message' => 'Anda tidak dapat membatalkan undangan ini.'];
+        }
+
+        if ($invitation->used_at !== null || $invitation->decision !== null) {
+            return ['ok' => false, 'message' => 'Undangan ini sudah diproses.'];
+        }
+
+        $invitation->delete();
+
+        return ['ok' => true, 'message' => 'Undangan dibatalkan.'];
+    }
+
     public function validateRegistrationInvitation(FamilyInvitation $invitation, string $token): ?string
     {
         if ($error = $this->validateInvitationLink($invitation, $token)) {

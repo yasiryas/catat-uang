@@ -15,7 +15,17 @@ class FamilyController extends Controller
 
     public function index()
     {
-        return view('family.index');
+        $user = auth()->user();
+
+        $pendingInvitations = $user->family_id
+            ? FamilyInvitation::where('family_id', $user->family_id)
+                ->pending()
+                ->where('expires_at', '>', now())
+                ->orderBy('expires_at')
+                ->get()
+            : collect();
+
+        return view('family.index', compact('pendingInvitations'));
     }
 
     public function search(Request $request)
@@ -123,6 +133,19 @@ class FamilyController extends Controller
             'registerUrl' => route('register', ['invitation' => $invitation->id, 'token' => $token]),
             'loginUrl' => route('login'),
         ]);
+    }
+
+    public function destroyInvitation(Request $request, FamilyInvitation $invitation)
+    {
+        $result = $this->familyService->cancelInvitation(auth()->user(), $invitation);
+
+        if ($request->ajax() || $request->wantsJson()) {
+            return response()->json(['message' => $result['message']], $result['ok'] ? 200 : 422);
+        }
+
+        return $result['ok']
+            ? back()->with('success', $result['message'])
+            : back()->with('error', $result['message']);
     }
 
     public function acceptInvitation(Request $request, FamilyInvitation $invitation)

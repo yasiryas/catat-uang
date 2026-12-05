@@ -91,6 +91,39 @@ class FamilyInvitationTest extends TestCase
         $this->assertDatabaseCount('family_invitations', 0);
     }
 
+    public function test_admin_sees_and_cancels_pending_invitation(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, new User(['email' => 'baru@example.com']));
+
+        $this->actingAs($admin)->get(route('family.index'))
+            ->assertOk()
+            ->assertSee('baru@example.com')
+            ->assertSee('Batalkan');
+
+        $this->actingAs($admin)
+            ->deleteJson(route('family.invitations.destroy', $invitation))
+            ->assertOk();
+
+        $this->assertDatabaseMissing('family_invitations', ['id' => $invitation->id]);
+    }
+
+    public function test_admin_cannot_cancel_another_familys_invitation(): void
+    {
+        [, $admin] = $this->familyWithAdmin();
+
+        $otherAdmin = User::factory()->create();
+        $otherFamily = Family::create(['name' => 'Keluarga Lain', 'created_by' => $otherAdmin->id]);
+        $otherAdmin->update(['family_id' => $otherFamily->id, 'family_role' => 'admin']);
+        $invitation = $this->invitationFor($otherFamily, $otherAdmin, new User(['email' => 'lain@example.com']));
+
+        $this->actingAs($admin)
+            ->deleteJson(route('family.invitations.destroy', $invitation))
+            ->assertStatus(422);
+
+        $this->assertDatabaseHas('family_invitations', ['id' => $invitation->id]);
+    }
+
     public function test_guest_can_open_signed_invitation_page(): void
     {
         [, $admin] = $this->familyWithAdmin();
