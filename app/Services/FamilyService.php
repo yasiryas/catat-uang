@@ -108,6 +108,19 @@ class FamilyService
         ];
     }
 
+    public function validateRegistrationInvitation(FamilyInvitation $invitation, string $token): ?string
+    {
+        if ($error = $this->validateInvitationLink($invitation, $token)) {
+            return $error;
+        }
+
+        if (User::where('email', $invitation->email)->exists()) {
+            return 'Email undangan ini sudah terdaftar. Silakan masuk untuk menerima undangan.';
+        }
+
+        return null;
+    }
+
     public function viewInvitation(User $invitee, FamilyInvitation $invitation, string $token): array
     {
         $error = $this->validateInvitation($invitee, $invitation, $token);

@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\FamilyInvitation;
 use App\Models\User;
+use App\Services\FamilyService;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,12 +18,16 @@ use Illuminate\View\View;
 
 class RegisteredUserController extends Controller
 {
+    public function __construct(private readonly FamilyService $familyService) {}
+
     /**
      * Display the registration view.
      */
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('auth.register');
+        return view('auth.register', [
+            'invitation' => $this->resolveInvitation($request),
+        ]);
     }
 
     /**
@@ -37,6 +43,14 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
+        $context = $request->session()->get('family_invitation');
+
+        if ($context && strcasecmp($request->string('email')->toString(), $context['email']) !== 0) {
+            throw ValidationException::withMessages([
+                'email' => 'Gunakan email yang diundang: '.$context['email'],
+            ]);
+        }
+
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
@@ -47,6 +61,46 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
+        if ($context) {
+            $request->session()->forget('family_invitation');
+
+            $invitation = FamilyInvitation::find($context['id']);
+            $result = $invitation
+                ? $this->familyService->acceptInvitation($user, $invitation, $context['token'])
+                : ['ok' => false, 'message' => 'Undangan tidak ditemukan.'];
+
+            return $result['ok']
+                ? redirect()->route('family.index')->with('success', $result['message'])
+                : redirect()->route('dashboard')->with('error', $result['message']);
+        }
+
         return redirect(route('dashboard', absolute: false));
+    }
+
+    private function resolveInvitation(Request $request): ?FamilyInvitation
+    {
+        if (! $request->filled('invitation') || ! $request->filled('token')) {
+            return null;
+        }
+
+        $invitation = FamilyInvitation::find($request->integer('invitation'));
+        $token = $request->string('token')->toString();
+        $error = $invitation
+            ? $this->familyService->validateRegistrationInvitation($invitation, $token)
+            : 'Undangan tidak ditemukan.';
+
+        if ($error !== null) {
+            $request->session()->flash('error', $error);
+
+            return null;
+        }
+
+        $request->session()->put('family_invitation', [
+            'id' => $invitation->id,
+            'token' => $token,
+            'email' => $invitation->email,
+        ]);
+
+        return $invitation;
     }
 }
