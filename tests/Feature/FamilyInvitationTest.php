@@ -8,6 +8,7 @@ use App\Models\FamilyInvitation;
 use App\Models\User;
 use App\Notifications\FamilyInvitation as FamilyInvitationNotification;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
@@ -105,7 +106,57 @@ class FamilyInvitationTest extends TestCase
             ->deleteJson(route('family.invitations.destroy', $invitation))
             ->assertOk();
 
-        $this->assertDatabaseMissing('family_invitations', ['id' => $invitation->id]);
+        $this->assertDatabaseHas('family_invitations', [
+            'id' => $invitation->id,
+            'decision' => 'cancelled',
+        ]);
+    }
+
+    public function test_admin_can_reinvite_email_after_previous_invitation_expired(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $expired = $this->invitationFor($family, $admin, new User(['email' => 'baru@example.com']));
+        $expired->update(['expires_at' => now()->subMinute()]);
+
+        Notification::fake();
+
+        $this->actingAs($admin)
+            ->postJson(route('family.invite'), ['email' => 'baru@example.com'])
+            ->assertOk()
+            ->assertJsonPath('status', 'needs_registration');
+
+        $this->assertSame(2, FamilyInvitation::where('email', 'baru@example.com')->count());
+    }
+
+    public function test_cancelled_invitation_link_shows_clear_message(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, new User(['email' => 'baru@example.com']));
+        $url = $this->signedUrl('family.invitations.show', $invitation);
+
+        $this->actingAs($admin)
+            ->deleteJson(route('family.invitations.destroy', $invitation))
+            ->assertOk();
+
+        Auth::logout();
+
+        $this->get($url)
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors(['email' => 'Undangan ini sudah dibatalkan.']);
+    }
+
+    public function test_expired_notification_link_shows_clear_message(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, new User(['email' => 'baru@example.com']));
+        $invitation->update(['expires_at' => now()->subMinute()]);
+
+        $notification = new FamilyInvitationNotification($invitation->fresh(), 'plain-token', true);
+        $url = $notification->toMail(new User(['name' => 'Baru']))->actionUrl;
+
+        $this->get($url)
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors(['email' => 'Tautan undangan sudah kedaluwarsa.']);
     }
 
     public function test_admin_cannot_cancel_another_familys_invitation(): void
@@ -273,7 +324,7 @@ class FamilyInvitationTest extends TestCase
 
     private function signedUrl(string $route, FamilyInvitation $invitation): string
     {
-        return URL::temporarySignedRoute($route, $invitation->expires_at, [
+        return URL::temporarySignedRoute($route, $invitation->expires_at->copy()->addDays(FamilyInvitation::SIGNATURE_GRACE_DAYS), [
             'invitation' => $invitation,
             'token' => 'plain-token',
         ]);

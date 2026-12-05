@@ -11,6 +11,8 @@ class FamilyInvitation extends Model
 {
     use HasFactory;
 
+    public const SIGNATURE_GRACE_DAYS = 7;
+
     protected $fillable = [
         'family_id',
         'email',

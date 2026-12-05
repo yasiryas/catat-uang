@@ -13,9 +13,11 @@ class InviteFamilyMemberRequest extends FormRequest
 
     protected function prepareForValidation(): void
     {
-        $this->merge([
-            'email' => strtolower(trim((string) $this->input('email'))),
-        ]);
+        $email = $this->input('email');
+
+        if (is_string($email)) {
+            $this->merge(['email' => strtolower(trim($email))]);
+        }
     }
 
     public function rules(): array

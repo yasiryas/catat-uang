@@ -15,6 +15,7 @@
             </p>
 
             <div class="rounded-lg bg-slate-50 border border-slate-200 p-4 mb-6 text-sm text-slate-600 space-y-2">
+                <p><span class="font-medium text-slate-800">Pengundang:</span> {{ $invitation->invitedBy?->name ?? 'Kepala keluarga' }}</p>
                 <p><span class="font-medium text-slate-800">Email undangan:</span> {{ $invitation->email }}</p>
                 <p><span class="font-medium text-slate-800">Berlaku hingga:</span> {{ $invitation->expires_at->translatedFormat('d F Y H:i') }}</p>
                 <p>Data pribadi Anda yang lama tetap di akun Anda dan tidak ikut digabung ke buku keluarga.</p>

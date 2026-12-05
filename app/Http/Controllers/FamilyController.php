@@ -112,11 +112,11 @@ class FamilyController extends Controller
                 'family' => $invitation->family,
                 'invitation' => $invitation,
                 'isGuest' => false,
-                'acceptUrl' => URL::temporarySignedRoute('family.invitations.accept', $invitation->expires_at, [
+                'acceptUrl' => URL::temporarySignedRoute('family.invitations.accept', $invitation->expires_at->copy()->addDays(FamilyInvitation::SIGNATURE_GRACE_DAYS), [
                     'invitation' => $invitation,
                     'token' => $token,
                 ]),
-                'rejectUrl' => URL::temporarySignedRoute('family.invitations.reject', $invitation->expires_at, [
+                'rejectUrl' => URL::temporarySignedRoute('family.invitations.reject', $invitation->expires_at->copy()->addDays(FamilyInvitation::SIGNATURE_GRACE_DAYS), [
                     'invitation' => $invitation,
                     'token' => $token,
                 ]),

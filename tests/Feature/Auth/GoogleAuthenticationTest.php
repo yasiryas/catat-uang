@@ -150,6 +150,26 @@ class GoogleAuthenticationTest extends TestCase
         $this->assertNull($invitation->fresh()->decision);
     }
 
+    public function test_google_login_ignores_expired_invitation_context(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, 'baru@gmail.com');
+        $invitation->update(['expires_at' => now()->subMinute()]);
+        $this->mockGoogleUser($this->googleUser('google-11', 'lain@gmail.com'));
+
+        $this->withSession(['family_invitation' => [
+            'id' => $invitation->id,
+            'token' => 'plain-token',
+            'email' => 'baru@gmail.com',
+        ]])
+            ->get(route('google.callback'))
+            ->assertRedirect(route('dashboard'))
+            ->assertSessionMissing('error');
+
+        $this->assertNull(User::where('email', 'lain@gmail.com')->firstOrFail()->family_id);
+        $this->assertNull($invitation->fresh()->decision);
+    }
+
     public function test_google_callback_redirects_with_error_when_provider_fails(): void
     {
         $driver = Mockery::mock(Provider::class);

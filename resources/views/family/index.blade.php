@@ -111,7 +111,7 @@
                                                         </template>
                                                     </button>
                                                 </template>
-                                                <template x-if="invite.results.length === 0 && emailCandidate()">
+                                                <template x-if="emailCandidate()">
                                                     <button type="button" @click="selectEmail()" class="w-full flex items-center gap-3 px-3 py-2 text-left hover:bg-slate-50 border-t border-slate-100">
                                                         <span class="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
                                                             <x-ledger-icon name="user" class="w-4 h-4 text-blue-600" />

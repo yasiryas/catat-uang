@@ -26,7 +26,7 @@ class FamilyInvitation extends Notification
 
     public function toMail(object $notifiable): MailMessage
     {
-        $url = URL::temporarySignedRoute('family.invitations.show', $this->invitation->expires_at, [
+        $url = URL::temporarySignedRoute('family.invitations.show', $this->invitation->expires_at->copy()->addDays(Invitation::SIGNATURE_GRACE_DAYS), [
             'invitation' => $this->invitation,
             'token' => $this->token,
         ]);

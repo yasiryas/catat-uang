@@ -72,6 +72,44 @@ class FamilyRegistrationInvitationTest extends TestCase
         ]);
     }
 
+    public function test_plain_registration_ignores_abandoned_invitation_context(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, 'baru@example.com');
+
+        $this->withSession(['family_invitation' => $this->context($invitation, 'plain-token')]);
+
+        $this->get(route('register'))->assertOk();
+
+        $this->post(route('register'), [
+            'name' => 'Akun Lain',
+            'email' => 'lain@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ])->assertRedirect(route('dashboard'));
+
+        $this->assertDatabaseHas('users', ['email' => 'lain@example.com', 'family_id' => null]);
+        $this->assertDatabaseHas('family_invitations', ['id' => $invitation->id, 'decision' => null]);
+    }
+
+    public function test_expired_invitation_context_does_not_block_registration(): void
+    {
+        [$family, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($family, $admin, 'baru@example.com');
+        $invitation->update(['expires_at' => now()->subMinute()]);
+
+        $this->withSession(['family_invitation' => $this->context($invitation, 'plain-token')])
+            ->post(route('register'), [
+                'name' => 'Akun Lain',
+                'email' => 'lain@example.com',
+                'password' => 'password',
+                'password_confirmation' => 'password',
+            ])
+            ->assertRedirect(route('dashboard'));
+
+        $this->assertDatabaseHas('users', ['email' => 'lain@example.com', 'family_id' => null]);
+    }
+
     public function test_expired_invitation_does_not_create_registration_context(): void
     {
         [$family, $admin] = $this->familyWithAdmin();

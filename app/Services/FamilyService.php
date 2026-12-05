@@ -53,9 +53,9 @@ class FamilyService
     }
 
     /**
-     * Kirim undangan kepada akun yang sudah terdaftar.
+     * Kirim undangan via email, termasuk ke alamat yang belum punya akun.
      *
-     * @return array{ok: bool, message: string, invitation?: FamilyInvitation}
+     * @return array{ok: bool, message: string, status?: string, invitation?: FamilyInvitation}
      */
     public function inviteMember(User $admin, string $email): array
     {
@@ -77,6 +77,7 @@ class FamilyService
         $pending = FamilyInvitation::where('family_id', $admin->family_id)
             ->where('email', $email)
             ->pending()
+            ->where('expires_at', '>', now())
             ->exists();
 
         if ($pending) {
@@ -118,7 +119,7 @@ class FamilyService
             return ['ok' => false, 'message' => 'Undangan ini sudah diproses.'];
         }
 
-        $invitation->delete();
+        $invitation->update(['decision' => 'cancelled']);
 
         return ['ok' => true, 'message' => 'Undangan dibatalkan.'];
     }
@@ -239,6 +240,10 @@ class FamilyService
     {
         if (! hash_equals($invitation->token_hash, hash('sha256', $token))) {
             return 'Tautan undangan tidak valid.';
+        }
+
+        if ($invitation->decision === 'cancelled') {
+            return 'Undangan ini sudah dibatalkan.';
         }
 
         if ($invitation->used_at !== null || $invitation->decision !== null) {

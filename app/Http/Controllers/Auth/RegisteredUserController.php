@@ -43,7 +43,7 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
-        $context = $request->session()->get('family_invitation');
+        $context = $this->activeInvitationContext($request);
 
         if ($context && strcasecmp($request->string('email')->toString(), $context['email']) !== 0) {
             throw ValidationException::withMessages([
@@ -77,9 +77,36 @@ class RegisteredUserController extends Controller
         return redirect(route('dashboard', absolute: false));
     }
 
+    /**
+     * @return array{id: int, token: string, email: string}|null
+     */
+    private function activeInvitationContext(Request $request): ?array
+    {
+        $context = $request->session()->get('family_invitation');
+
+        if (! is_array($context) || ! isset($context['id'], $context['token'], $context['email'])) {
+            return null;
+        }
+
+        $invitation = FamilyInvitation::find($context['id']);
+        $error = $invitation
+            ? $this->familyService->validateRegistrationInvitation($invitation, $context['token'])
+            : 'Undangan tidak ditemukan.';
+
+        if ($error !== null || strcasecmp($invitation->email, $context['email']) !== 0) {
+            $request->session()->forget('family_invitation');
+
+            return null;
+        }
+
+        return $context;
+    }
+
     private function resolveInvitation(Request $request): ?FamilyInvitation
     {
-        if (! $request->filled('invitation') || ! $request->filled('token')) {
+        if (! is_string($request->input('invitation')) || ! is_string($request->input('token'))) {
+            $request->session()->forget('family_invitation');
+
             return null;
         }
 

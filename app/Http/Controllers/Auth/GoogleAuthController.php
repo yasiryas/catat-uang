@@ -66,7 +66,11 @@ class GoogleAuthController extends Controller
 
         $invitation = FamilyInvitation::find($context['id']);
 
-        if (! $invitation || strcasecmp($user->email, $invitation->email) !== 0) {
+        if (! $invitation || $this->familyService->validateInvitationLink($invitation, $context['token']) !== null) {
+            return null;
+        }
+
+        if (strcasecmp($user->email, $invitation->email) !== 0) {
             return redirect()->route('dashboard')->with('error', 'Email Google tidak cocok dengan undangan.');
         }
 
