@@ -9,6 +9,7 @@ use App\Notifications\FamilyInvitation as FamilyInvitationNotification;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 
 class FamilyService
@@ -62,18 +63,14 @@ class FamilyService
             return ['ok' => false, 'message' => 'Hanya kepala keluarga yang dapat mengundang anggota.'];
         }
 
-        $email = strtolower($email);
+        $email = strtolower(trim($email));
         $invitee = User::where('email', $email)->first();
 
-        if (! $invitee) {
-            return ['ok' => false, 'message' => 'Tidak ada akun dengan email tersebut. Pastikan anggota sudah mendaftar.'];
-        }
-
-        if ($invitee->family_id === $admin->family_id) {
+        if ($invitee && $invitee->family_id === $admin->family_id) {
             return ['ok' => false, 'message' => 'Pengguna tersebut sudah menjadi anggota keluarga ini.'];
         }
 
-        if ($invitee->family_id) {
+        if ($invitee && $invitee->family_id) {
             return ['ok' => false, 'message' => 'Pengguna tersebut sudah berada di keluarga lain.'];
         }
 
@@ -95,9 +92,20 @@ class FamilyService
             'expires_at' => now()->addDays(self::INVITATION_TTL_DAYS),
         ]);
 
-        $invitee->notify(new FamilyInvitationNotification($invitation, $token));
+        if ($invitee) {
+            $invitee->notify(new FamilyInvitationNotification($invitation, $token));
+            $message = "Undangan dikirim ke {$invitee->name}.";
+        } else {
+            Notification::route('mail', $email)->notify(new FamilyInvitationNotification($invitation, $token, true));
+            $message = "Undangan dikirim ke {$email}.";
+        }
 
-        return ['ok' => true, 'message' => "Undangan dikirim ke {$invitee->name}.", 'invitation' => $invitation];
+        return [
+            'ok' => true,
+            'message' => $message,
+            'status' => $invitee ? 'invited' : 'needs_registration',
+            'invitation' => $invitation,
+        ];
     }
 
     public function viewInvitation(User $invitee, FamilyInvitation $invitation, string $token): array

@@ -29,8 +29,9 @@ class FamilyInvitationTest extends TestCase
         Notification::fake();
 
         $this->actingAs($admin)
-            ->post(route('family.invite'), ['email' => $invitee->email])
-            ->assertRedirect();
+            ->postJson(route('family.invite'), ['email' => $invitee->email])
+            ->assertOk()
+            ->assertJsonPath('status', 'invited');
 
         $this->assertDatabaseHas('family_invitations', [
             'family_id' => $family->id,
@@ -41,6 +42,38 @@ class FamilyInvitationTest extends TestCase
         $this->assertDatabaseHas('users', ['id' => $invitee->id, 'family_id' => null]);
         $this->assertDatabaseHas('accounts', ['id' => $account->id, 'family_id' => null]);
         Notification::assertSentTo($invitee, FamilyInvitationNotification::class);
+    }
+
+    public function test_admin_can_invite_unregistered_email(): void
+    {
+        [, $admin] = $this->familyWithAdmin();
+        Notification::fake();
+
+        $this->actingAs($admin)
+            ->postJson(route('family.invite'), ['email' => 'baru@example.com'])
+            ->assertOk()
+            ->assertJsonPath('status', 'needs_registration');
+
+        $this->assertDatabaseHas('family_invitations', [
+            'email' => 'baru@example.com',
+            'decision' => null,
+        ]);
+        Notification::assertSentOnDemand(
+            FamilyInvitationNotification::class,
+            fn ($notification, $channels, $notifiable) => $notifiable->routes['mail'] === 'baru@example.com',
+        );
+    }
+
+    public function test_invite_email_is_lowercased_and_trimmed(): void
+    {
+        [, $admin] = $this->familyWithAdmin();
+        Notification::fake();
+
+        $this->actingAs($admin)
+            ->postJson(route('family.invite'), ['email' => '  Baru@Example.COM '])
+            ->assertOk();
+
+        $this->assertDatabaseHas('family_invitations', ['email' => 'baru@example.com']);
     }
 
     public function test_non_admin_cannot_invite(): void

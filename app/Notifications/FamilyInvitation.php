@@ -3,6 +3,7 @@
 namespace App\Notifications;
 
 use App\Models\FamilyInvitation as Invitation;
+use App\Models\User;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -15,6 +16,7 @@ class FamilyInvitation extends Notification
     public function __construct(
         private readonly Invitation $invitation,
         private readonly string $token,
+        private readonly bool $requiresRegistration = false,
     ) {}
 
     public function via(object $notifiable): array
@@ -29,10 +31,27 @@ class FamilyInvitation extends Notification
             'token' => $this->token,
         ]);
 
-        return (new MailMessage)
-            ->subject('Undangan Bergabung Keluarga - '.config('app.name'))
-            ->greeting('Halo '.$notifiable->name.'!')
-            ->line('Anda diundang bergabung dengan '.$this->invitation->family->name.'.')
+        $name = $notifiable instanceof User ? $notifiable->name : null;
+        $familyName = $this->invitation->family->name;
+
+        $message = (new MailMessage)
+            ->subject('Undangan Bergabung Keluarga - '.config('app.name'));
+
+        $message = $name
+            ? $message->greeting('Halo '.$name.'!')
+            : $message->greeting('Halo!');
+
+        if ($this->requiresRegistration) {
+            return $message
+                ->line("Anda diundang bergabung dengan {$familyName}.")
+                ->line('Email ini belum memiliki akun. Klik tombol di bawah untuk mendaftar dengan email ini; Anda otomatis bergabung ke keluarga.')
+                ->action('Daftar & Bergabung', $url)
+                ->line('Tautan ini berlaku hingga '.$this->invitation->expires_at->translatedFormat('d F Y H:i').'.')
+                ->line('Jika Anda tidak merasa diundang, abaikan email ini.');
+        }
+
+        return $message
+            ->line("Anda diundang bergabung dengan {$familyName}.")
             ->line('Data pribadi Anda yang lama tidak digabung atau dipindahkan.')
             ->action('Lihat Undangan', $url)
             ->line('Tautan ini berlaku hingga '.$this->invitation->expires_at->translatedFormat('d F Y H:i').'.')

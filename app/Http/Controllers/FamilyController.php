@@ -71,7 +71,10 @@ class FamilyController extends Controller
         }
 
         if ($request->ajax() || $request->wantsJson()) {
-            return response()->json(['message' => $result['message']]);
+            return response()->json([
+                'message' => $result['message'],
+                'status' => $result['status'],
+            ]);
         }
 
         return back()->with('success', $result['message']);
