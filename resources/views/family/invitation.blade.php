@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends(auth()->check() ? 'layouts.app' : 'layouts.guest')
 
 @section('title', 'Undangan Keluarga')
 
@@ -20,16 +20,27 @@
                 <p>Data pribadi Anda yang lama tetap di akun Anda dan tidak ikut digabung ke buku keluarga.</p>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3">
-                <form method="POST" action="{{ $acceptUrl }}">
-                    @csrf
-                    <button type="submit" class="w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium">Terima Undangan</button>
-                </form>
-                <form method="POST" action="{{ $rejectUrl }}">
-                    @csrf
-                    <button type="submit" class="w-full sm:w-auto px-4 py-2 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg font-medium">Tolak</button>
-                </form>
-            </div>
+            @if ($isGuest)
+                <div class="flex flex-col sm:flex-row gap-3">
+                    @if ($hasAccount)
+                        <a href="{{ $loginUrl }}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-center">Masuk untuk menerima</a>
+                    @else
+                        <a href="{{ $registerUrl }}" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium text-center">Daftar untuk bergabung</a>
+                        <a href="{{ $loginUrl }}" class="px-4 py-2 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg font-medium text-center">Sudah punya akun? Masuk</a>
+                    @endif
+                </div>
+            @else
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <form method="POST" action="{{ $acceptUrl }}">
+                        @csrf
+                        <button type="submit" class="w-full sm:w-auto px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium">Terima Undangan</button>
+                    </form>
+                    <form method="POST" action="{{ $rejectUrl }}">
+                        @csrf
+                        <button type="submit" class="w-full sm:w-auto px-4 py-2 border border-slate-300 text-slate-700 hover:bg-slate-50 rounded-lg font-medium">Tolak</button>
+                    </form>
+                </div>
+            @endif
         </div>
     </div>
 @endsection

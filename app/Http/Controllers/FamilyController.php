@@ -83,23 +83,45 @@ class FamilyController extends Controller
     public function showInvitation(Request $request, FamilyInvitation $invitation)
     {
         $token = $this->token($request);
-        $result = $this->familyService->viewInvitation(auth()->user(), $invitation, $token);
+        $error = $this->familyService->validateInvitationLink($invitation, $token);
 
-        if (! $result['ok']) {
-            return redirect()->route('family.index')->with('error', $result['message']);
+        if ($error !== null) {
+            return $request->user()
+                ? redirect()->route('family.index')->with('error', $error)
+                : redirect()->route('login')->withErrors(['email' => $error]);
         }
+
+        if ($request->user()) {
+            $result = $this->familyService->viewInvitation($request->user(), $invitation, $token);
+
+            if (! $result['ok']) {
+                return redirect()->route('family.index')->with('error', $result['message']);
+            }
+
+            return view('family.invitation', [
+                'family' => $invitation->family,
+                'invitation' => $invitation,
+                'isGuest' => false,
+                'acceptUrl' => URL::temporarySignedRoute('family.invitations.accept', $invitation->expires_at, [
+                    'invitation' => $invitation,
+                    'token' => $token,
+                ]),
+                'rejectUrl' => URL::temporarySignedRoute('family.invitations.reject', $invitation->expires_at, [
+                    'invitation' => $invitation,
+                    'token' => $token,
+                ]),
+            ]);
+        }
+
+        $request->session()->put('url.intended', $request->fullUrl());
 
         return view('family.invitation', [
             'family' => $invitation->family,
             'invitation' => $invitation,
-            'acceptUrl' => URL::temporarySignedRoute('family.invitations.accept', $invitation->expires_at, [
-                'invitation' => $invitation,
-                'token' => $token,
-            ]),
-            'rejectUrl' => URL::temporarySignedRoute('family.invitations.reject', $invitation->expires_at, [
-                'invitation' => $invitation,
-                'token' => $token,
-            ]),
+            'isGuest' => true,
+            'hasAccount' => User::where('email', $invitation->email)->exists(),
+            'registerUrl' => route('register', ['invitation' => $invitation->id, 'token' => $token]),
+            'loginUrl' => route('login'),
         ]);
     }
 

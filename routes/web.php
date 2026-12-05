@@ -70,7 +70,6 @@ Route::middleware('auth')->group(function () {
     Route::get('family/members/search', [FamilyController::class, 'search'])->middleware('throttle:30,1')->name('family.members.search');
     Route::post('family/invite', [FamilyController::class, 'invite'])->middleware('throttle:6,1')->name('family.invite');
     Route::middleware('signed')->group(function () {
-        Route::get('family/invitations/{invitation}', [FamilyController::class, 'showInvitation'])->name('family.invitations.show');
         Route::post('family/invitations/{invitation}/accept', [FamilyController::class, 'acceptInvitation'])->name('family.invitations.accept');
         Route::post('family/invitations/{invitation}/reject', [FamilyController::class, 'rejectInvitation'])->name('family.invitations.reject');
     });
@@ -78,5 +77,9 @@ Route::middleware('auth')->group(function () {
     Route::delete('family', [FamilyController::class, 'destroy'])->name('family.destroy');
     Route::delete('family/members/{user}', [FamilyController::class, 'remove'])->name('family.members.remove');
 });
+
+Route::get('family/invitations/{invitation}', [FamilyController::class, 'showInvitation'])
+    ->middleware('signed')
+    ->name('family.invitations.show');
 
 require __DIR__.'/auth.php';

@@ -207,14 +207,10 @@ class FamilyService
         $member->update(['family_id' => null, 'family_role' => null]);
     }
 
-    private function validateInvitation(User $invitee, FamilyInvitation $invitation, string $token): ?string
+    public function validateInvitationLink(FamilyInvitation $invitation, string $token): ?string
     {
         if (! hash_equals($invitation->token_hash, hash('sha256', $token))) {
             return 'Tautan undangan tidak valid.';
-        }
-
-        if (strcasecmp($invitee->email, $invitation->email) !== 0) {
-            return 'Email Anda tidak sesuai dengan undangan ini.';
         }
 
         if ($invitation->used_at !== null || $invitation->decision !== null) {
@@ -236,6 +232,21 @@ class FamilyService
         if (! $inviter || ! $inviter->isFamilyAdmin() || $inviter->family_id !== $family->id) {
             return 'Undangan tidak lagi berlaku.';
         }
+
+        return null;
+    }
+
+    private function validateInvitation(User $invitee, FamilyInvitation $invitation, string $token): ?string
+    {
+        if ($error = $this->validateInvitationLink($invitation, $token)) {
+            return $error;
+        }
+
+        if (strcasecmp($invitee->email, $invitation->email) !== 0) {
+            return 'Email Anda tidak sesuai dengan undangan ini.';
+        }
+
+        $family = $invitation->family;
 
         if ($invitee->family_id === $family->id) {
             return 'Anda sudah menjadi anggota keluarga ini.';

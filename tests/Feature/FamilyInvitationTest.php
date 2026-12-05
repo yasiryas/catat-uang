@@ -91,6 +91,45 @@ class FamilyInvitationTest extends TestCase
         $this->assertDatabaseCount('family_invitations', 0);
     }
 
+    public function test_guest_can_open_signed_invitation_page(): void
+    {
+        [, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($admin->family, $admin, new User(['email' => 'baru@example.com']));
+
+        $this->get($this->signedUrl('family.invitations.show', $invitation))
+            ->assertOk()
+            ->assertSee($admin->family->name)
+            ->assertSee('Daftar untuk bergabung')
+            ->assertSee(e(route('register', ['invitation' => $invitation->id, 'token' => 'plain-token'])), false);
+    }
+
+    public function test_guest_page_shows_login_when_account_exists(): void
+    {
+        [, $admin] = $this->familyWithAdmin();
+        $invitee = User::factory()->create();
+        $invitation = $this->invitationFor($admin->family, $admin, $invitee);
+
+        $this->get($this->signedUrl('family.invitations.show', $invitation))
+            ->assertOk()
+            ->assertSee('Masuk untuk menerima')
+            ->assertDontSee('Daftar untuk bergabung');
+    }
+
+    public function test_tampered_or_used_invitation_link_is_rejected(): void
+    {
+        [, $admin] = $this->familyWithAdmin();
+        $invitation = $this->invitationFor($admin->family, $admin, new User(['email' => 'baru@example.com']));
+
+        $this->get($this->signedUrl('family.invitations.show', $invitation).'&token=wrong')
+            ->assertForbidden();
+
+        $invitation->update(['decision' => 'rejected']);
+
+        $this->get($this->signedUrl('family.invitations.show', $invitation))
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors(['email' => 'Undangan ini sudah digunakan.']);
+    }
+
     public function test_invitation_page_requires_valid_signature(): void
     {
         [, $admin] = $this->familyWithAdmin();
