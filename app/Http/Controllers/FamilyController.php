@@ -18,6 +18,31 @@ class FamilyController extends Controller
         return view('family.index');
     }
 
+    public function search(Request $request)
+    {
+        abort_unless($request->user()->isFamilyAdmin(), 403);
+
+        $validated = $request->validate([
+            'q' => ['nullable', 'string', 'max:100'],
+        ]);
+
+        $query = trim((string) ($validated['q'] ?? ''));
+
+        if (mb_strlen($query) < 2) {
+            return response()->json(['results' => []]);
+        }
+
+        $results = $this->familyService->searchCandidates($request->user(), $query)
+            ->map(fn (User $candidate) => [
+                'id' => $candidate->id,
+                'name' => $candidate->name,
+                'email' => $candidate->email,
+                'status' => $candidate->family_id === null ? 'available' : 'other_family',
+            ]);
+
+        return response()->json(['results' => $results]);
+    }
+
     public function store(Request $request)
     {
         $request->validate([

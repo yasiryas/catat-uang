@@ -67,6 +67,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('family', [FamilyController::class, 'index'])->name('family.index');
     Route::post('family', [FamilyController::class, 'store'])->name('family.store');
+    Route::get('family/members/search', [FamilyController::class, 'search'])->middleware('throttle:30,1')->name('family.members.search');
     Route::post('family/invite', [FamilyController::class, 'invite'])->middleware('throttle:6,1')->name('family.invite');
     Route::middleware('signed')->group(function () {
         Route::get('family/invitations/{invitation}', [FamilyController::class, 'showInvitation'])->name('family.invitations.show');

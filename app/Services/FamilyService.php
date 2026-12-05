@@ -6,6 +6,8 @@ use App\Models\Family;
 use App\Models\FamilyInvitation;
 use App\Models\User;
 use App\Notifications\FamilyInvitation as FamilyInvitationNotification;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
@@ -29,6 +31,24 @@ class FamilyService
         ]);
 
         return $family;
+    }
+
+    /**
+     * Cari akun terdaftar yang bisa diundang ke keluarga admin.
+     *
+     * @return Collection<int, User>
+     */
+    public function searchCandidates(User $admin, string $query): Collection
+    {
+        $term = '%'.str_replace(['\\', '%', '_'], ['\\\\', '\\%', '\\_'], trim($query)).'%';
+
+        return User::query()
+            ->whereKeyNot($admin->id)
+            ->where(fn (Builder $q) => $q->where('name', 'like', $term)->orWhere('email', 'like', $term))
+            ->where(fn (Builder $q) => $q->whereNull('family_id')->orWhere('family_id', '!=', $admin->family_id))
+            ->orderBy('name')
+            ->limit(8)
+            ->get(['id', 'name', 'email', 'family_id']);
     }
 
     /**
