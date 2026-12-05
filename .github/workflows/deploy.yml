@@ -28,8 +28,9 @@ jobs:
             docker compose up -d --build
             docker compose exec -T catat-uang-app composer install --no-dev --optimize-autoloader
             docker compose exec -T catat-uang-app php artisan migrate --force
-            docker compose exec -T catat-uang-app chown -R www-data:www-data storage bootstrap/cache public/build
+            docker compose exec -T catat-uang-app chown -R www-data:www-data storage bootstrap/cache public/build .env
             docker compose exec -T catat-uang-app chmod -R 775 storage bootstrap/cache
+            docker compose exec -T catat-uang-app chmod 600 .env
             docker compose exec -T catat-uang-app php artisan optimize:clear
             docker image prune -f
 
